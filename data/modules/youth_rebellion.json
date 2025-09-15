@@ -1,0 +1,111 @@
+{
+  "id": "youth_rebellion",
+  "name": "Youth Counter-Culture Movement",
+  "priority": 5,
+  "activation_conditions": {
+    "world_state": {
+      "social_cohesion": {"<": 45},
+      "political_stability": {"<": 50}
+    }
+  },
+  "character_recruitment": {
+    "youth_leader": {"condition": {"role": "student", "charisma": {">=": 7}}},
+    "concerned_parent": {"condition": {"location": "residential", "integrity": {">=": 7}}},
+    "authority_figure": {"condition": {"role": "principal", "ambition": {">=": 6}}},
+    "sympathetic_adult": {"condition": {"role": "teacher", "charisma": {">=": 6}}}
+  },
+  "dependencies": {
+    "wait_for_completion": [],
+    "explicit_triggers": []
+  },
+  "narrative_graph": {
+    "start_node": "youth_discontent",
+    "nodes": {
+      "youth_discontent": {
+        "description": "Young people express frustration with town leadership and social norms",
+        "world_changes": {"social_cohesion": -5, "public_interest": 40},
+        "transitions": {
+          "organized_protests": {"condition": {"public_interest": {">=": 50}}},
+          "underground_movement": {"condition": {"political_stability": {"<": 40}}}
+        }
+      },
+      "organized_protests": {
+        "description": "Youth organize public demonstrations and rallies",
+        "world_changes": {"political_stability": -10, "public_interest": 60, "social_cohesion": -10},
+        "transitions": {
+          "adult_support": {"condition": {"social_cohesion": {">=": 40}}},
+          "generational_conflict": {"condition": {"social_cohesion": {"<": 35}}}
+        }
+      },
+      "underground_movement": {
+        "description": "Youth create alternative social networks and spaces",
+        "world_changes": {"social_cohesion": -15, "political_stability": -5},
+        "transitions": {
+          "cultural_renaissance": {"condition": {"public_interest": {">=": 60}}},
+          "destructive_behavior": {"condition": {"social_cohesion": {"<": 25}}}
+        }
+      },
+      "adult_support": {
+        "description": "Some adults join or support the youth movement",
+        "world_changes": {"social_cohesion": 10, "political_stability": -5, "public_interest": 70},
+        "transitions": {
+          "intergenerational_dialogue": {"condition": {"social_cohesion": {">=": 55}}}
+        }
+      },
+      "generational_conflict": {
+        "description": "Sharp divide emerges between young and old residents",
+        "world_changes": {"social_cohesion": -20, "political_stability": -15},
+        "transitions": {
+          "authoritarian_response": {"condition": {"political_stability": {"<": 25}}},
+          "mediation_efforts": {"condition": {"social_cohesion": {">=": 30}}}
+        }
+      },
+      "cultural_renaissance": {
+        "description": "Youth movement creates vibrant alternative culture",
+        "world_changes": {"social_cohesion": 15, "economy_health": 5, "public_interest": 50},
+        "transitions": {
+          "mainstream_acceptance": {"condition": {"social_cohesion": {">=": 60}}}
+        }
+      },
+      "destructive_behavior": {
+        "description": "Frustrated youth turn to vandalism and petty crime",
+        "world_changes": {"social_cohesion": -25, "economy_health": -10, "political_stability": -20},
+        "transitions": {
+          "crackdown_response": {"condition": {"political_stability": {">=": 20}}}
+        }
+      },
+      "intergenerational_dialogue": {
+        "description": "Structured conversations bridge generational divide",
+        "world_changes": {"social_cohesion": 20, "political_stability": 10, "public_interest": 40},
+        "transitions": {}
+      },
+      "authoritarian_response": {
+        "description": "Authorities impose strict controls on youth activities",
+        "world_changes": {"political_stability": 10, "social_cohesion": -30},
+        "transitions": {}
+      },
+      "mediation_efforts": {
+        "description": "Community leaders attempt to bridge generational gap",
+        "world_changes": {"social_cohesion": 5, "political_stability": 5},
+        "transitions": {
+          "compromise_reached": {"condition": {"social_cohesion": {">=": 45}}}
+        }
+      },
+      "mainstream_acceptance": {
+        "description": "Youth culture becomes integrated into community life",
+        "world_changes": {"social_cohesion": 25, "economy_health": 10, "political_stability": 5},
+        "transitions": {}
+      },
+      "crackdown_response": {
+        "description": "Heavy-handed police response to youth problems",
+        "world_changes": {"social_cohesion": -20, "political_stability": 5},
+        "transitions": {}
+      },
+      "compromise_reached": {
+        "description": "Youth and adults find common ground for cooperation",
+        "world_changes": {"social_cohesion": 15, "political_stability": 10},
+        "transitions": {}
+      }
+    }
+  }
+}

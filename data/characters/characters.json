@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "name": "Mayor Patricia Wells",
+    "role": "mayor",
+    "location": "town_hall",
+    "traits": {"ambition": 6, "charisma": 7, "integrity": 8, "cunning": 4},
+    "relationships": {"Sarah Chen": 5, "Dr. Michael Torres": 3, "David Park": 7}
+  },
+  {
+    "id": 2,
+    "name": "Councilman Robert Hayes",
+    "role": "councilman",
+    "location": "town_hall",
+    "traits": {"ambition": 8, "charisma": 6, "integrity": 5, "cunning": 7},
+    "relationships": {"Mayor Patricia Wells": -2, "Jake Morrison": 6}
+  },
+  {
+    "id": 3,
+    "name": "City Clerk Amanda Foster",
+    "role": "clerk",
+    "location": "town_hall",
+    "traits": {"ambition": 4, "charisma": 5, "integrity": 9, "cunning": 3},
+    "relationships": {"Mayor Patricia Wells": 8, "Councilman Robert Hayes": 2}
+  },
+  {
+    "id": 4,
+    "name": "Judge Harold Martinez",
+    "role": "judge",
+    "location": "courthouse",
+    "traits": {"ambition": 5, "charisma": 7, "integrity": 9, "cunning": 6},
+    "relationships": {"David Park": 6, "Dr. Michael Torres": 4}
+  },
+  {
+    "id": 5,
+    "name": "District Attorney Lisa Chang",
+    "role": "prosecutor",
+    "location": "courthouse",
+    "traits": {"ambition": 9, "charisma": 8, "integrity": 7, "cunning": 8},
+    "relationships": {"Judge Harold Martinez": 5, "David Park": 7}
+  },
+  {
+    "id": 6,
+    "name": "David Park",
+    "role": "police_chief",
+    "location": "police_station",
+    "traits": {"ambition": 6, "charisma": 6, "integrity": 8, "cunning": 5},
+    "relationships": {"Mayor Patricia Wells": 7, "Jake Morrison": -3}
+  },
+  {
+    "id": 7,
+    "name": "Officer Jenny Walsh",
+    "role": "police",
+    "location": "police_station",
+    "traits": {"ambition": 5, "charisma": 7, "integrity": 8, "cunning": 4},
+    "relationships": {"David Park": 8, "Tommy Wilson": 3}
+  },
+  {
+    "id": 8,
+    "name": "Fire Chief Marcus Johnson",
+    "role": "fire_chief",
+    "location": "fire_station",
+    "traits": {"ambition": 4, "charisma": 8, "integrity": 9, "cunning": 3},
+    "relationships": {"David Park": 6, "Dr. Michael Torres": 7}
+  },
+  {
+    "id": 9,
+    "name": "Town Treasurer Helen Kim",
+    "role": "treasurer",
+    "location": "town_hall",
+    "traits": {"ambition": 3, "charisma": 4, "integrity": 9, "cunning": 6},
+    "relationships": {"Mayor Patricia Wells": 6, "Amanda Foster": 8}
+  },
+  {
+    "id": 10,
+    "name": "Planning Director Carlos Rivera",
+    "role": "planner",
+    "location": "town_hall",
+    "traits": {"ambition": 7, "charisma": 6, "integrity": 6, "cunning": 7},
+    "relationships": {"Jake Morrison": 4, "Sarah Chen": 3}
+  },
+  {
+    "id": 11,
+    "name": "Sarah Chen",
+    "role": "business_owner",
+    "location": "main_street",
+    "traits": {"ambition": 8, "charisma": 6, "integrity": 7, "cunning": 6},
+    "relationships": {"Mayor Patricia Wells": 5, "Jake Morrison": -2}
+  },
+  {
+    "id": 12,
+    "name": "Jake Morrison",
+    "role": "business_owner",
+    "location": "main_street",
+    "traits": {"ambition": 9, "charisma": 5, "integrity": 4, "cunning": 8},
+    "relationships": {"Sarah Chen": -2, "Mayor Patricia Wells": -1}
+  },
+  {
+    "id": 101,
+    "name": "Elena Vasquez",
+    "role": "clerk",
+    "location": "town_hall",
+    "traits": {"ambition": 5, "charisma": 6, "integrity": 9, "cunning": 4},
+    "relationships": {"Amanda Foster": 8, "James Wright": 6}
+  },
+  {
+    "id": 102,
+    "name": "Judge William Hartwell",
+    "role": "judge",
+    "location": "courthouse",
+    "traits": {"ambition": 9, "charisma": 8, "integrity": 3, "cunning": 9},
+    "relationships": {"Victoria Stone": 9, "Mayor Patricia Wells": 7, "Jake Morrison": 8}
+  }
+]

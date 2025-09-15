@@ -1,0 +1,331 @@
+{
+  "id": "the_great_revelation",
+  "name": "The Great Revelation",
+  "priority": 10,
+  "activation_conditions": {
+    "world_state": {
+      "conspiracy_evidence": {">=": 100},
+      "public_interest": {">=": 70},
+      "turn_number": {">=": 8}
+    }
+  },
+  "character_recruitment": {
+    "whistleblower": {"name": "Elena Vasquez"},
+    "patriarch": {"name": "Judge William Hartwell"},
+    "investigator": {"condition": {"role": "media", "integrity": {">=": 8}}},
+    "insider": {"name": "Sarah Chen"},
+    "community_leader": {"condition": {"charisma": {">=": 8}, "integrity": {">=": 7}}}
+  },
+  "dependencies": {
+    "wait_for_completion": [],
+    "explicit_triggers": []
+  },
+  "narrative_graph": {
+    "start_node": "evidence_emerges",
+    "nodes": {
+      "evidence_emerges": {
+        "description": "Elena discovers decades of corruption - the same family names controlling every major decision, contracts awarded to relatives, and public funds mysteriously disappearing",
+        "world_changes": {"revelation_active": true, "public_interest": 15},
+        "transitions": {
+          "sarah_confrontation": {"condition": {"social_cohesion": {">=": 60}}},
+          "media_approach": {"condition": {"public_interest": {">=": 85}}},
+          "underground_investigation": {"condition": {"social_cohesion": {"<": 60}}}
+        }
+      },
+      "sarah_confrontation": {
+        "description": "Elena confronts Sarah with the evidence. Sarah breaks down, revealing she's been forced to launder money through her coffee shop for years",
+        "world_changes": {"public_interest": 25, "social_cohesion": -15, "conspiracy_evidence": 20},
+        "transitions": {
+          "sarah_testimony": {"condition": {"social_cohesion": {">=": 45}}},
+          "sarah_disappears": {"condition": {"social_cohesion": {"<": 45}}}
+        }
+      },
+      "media_approach": {
+        "description": "Elena takes her evidence to investigative journalist Marcus Webb, who begins building a comprehensive case",
+        "world_changes": {"public_interest": 30, "political_stability": -10, "conspiracy_evidence": 15},
+        "transitions": {
+          "media_investigation": {"condition": {"public_interest": {">=": 90}}},
+          "pressure_campaign": {"condition": {"political_stability": {"<": 40}}}
+        }
+      },
+      "underground_investigation": {
+        "description": "Elena works in secret, building a network of informants and gathering evidence while avoiding detection",
+        "world_changes": {"conspiracy_evidence": 25, "social_cohesion": -5},
+        "transitions": {
+          "breakthrough_discovery": {"condition": {"conspiracy_evidence": {">=": 120}}},
+          "discovered_threat": {"condition": {"political_stability": {"<": 50}}}
+        }
+      },
+      "sarah_testimony": {
+        "description": "Sarah provides detailed testimony about the money laundering operation, implicating Judge Hartwell and revealing the scope of corruption",
+        "world_changes": {"truth_revealed": true, "public_interest": 40, "political_stability": -20, "conspiracy_evidence": 30},
+        "transitions": {
+          "hartwell_cornered": {"condition": {"public_interest": {">=": 95}}},
+          "community_division": {"condition": {"social_cohesion": {"<": 50}}}
+        }
+      },
+      "sarah_disappears": {
+        "description": "Sarah vanishes overnight, her coffee shop abandoned. A note suggests she fled rather than face the consequences of speaking out",
+        "world_changes": {"social_cohesion": -20, "public_interest": 35, "political_stability": 5, "economy_health": -10},
+        "transitions": {
+          "investigation_intensifies": {"condition": {"public_interest": {">=": 85}}},
+          "intimidation_escalates": {"condition": {"social_cohesion": {"<": 40}}}
+        }
+      },
+      "media_investigation": {
+        "description": "Marcus Webb's investigation uncovers a web of corruption spanning decades - rigged contracts, embezzled funds, and systematic abuse of power",
+        "world_changes": {"truth_revealed": true, "public_interest": 50, "political_stability": -30, "conspiracy_evidence": 35},
+        "transitions": {
+          "federal_intervention": {"condition": {"political_stability": {"<": 20}}},
+          "local_uprising": {"condition": {"social_cohesion": {">=": 50}}}
+        }
+      },
+      "pressure_campaign": {
+        "description": "The Hartwell family launches a coordinated campaign to discredit Elena and suppress the story through legal threats and economic pressure",
+        "world_changes": {"social_cohesion": -25, "political_stability": 10, "public_interest": 20, "economy_health": -15},
+        "transitions": {
+          "community_rallies": {"condition": {"social_cohesion": {">=": 35}}},
+          "suppression_succeeds": {"condition": {"public_interest": {"<": 75}}}
+        }
+      },
+      "breakthrough_discovery": {
+        "description": "Elena discovers the smoking gun - financial records showing millions diverted from public projects into Hartwell family accounts",
+        "world_changes": {"truth_revealed": true, "conspiracy_evidence": 40, "public_interest": 45, "political_stability": -25},
+        "transitions": {
+          "public_revelation": {"condition": {"public_interest": {">=": 90}}},
+          "final_confrontation": {"condition": {"social_cohesion": {">=": 45}}}
+        }
+      },
+      "discovered_threat": {
+        "description": "Elena's investigation is discovered. She receives explicit threats and finds her car vandalized, but also gains unexpected allies",
+        "world_changes": {"social_cohesion": -10, "public_interest": 30, "conspiracy_evidence": 15},
+        "transitions": {
+          "protection_network": {"condition": {"social_cohesion": {">=": 40}}},
+          "isolation_fear": {"condition": {"social_cohesion": {"<": 40}}}
+        }
+      },
+      "hartwell_cornered": {
+        "description": "With overwhelming evidence and public pressure, Judge Hartwell faces a critical decision about how to respond to the accusations",
+        "world_changes": {"political_stability": -35, "public_interest": 55},
+        "transitions": {
+          "the_confession": {"condition": {"social_cohesion": {">=": 45}}},
+          "the_defiance": {"condition": {"social_cohesion": {"<": 45}}}
+        }
+      },
+      "community_division": {
+        "description": "The town splits into factions - those who believe the evidence and those who support the Hartwell family, creating deep rifts",
+        "world_changes": {"social_cohesion": -35, "political_stability": -15, "public_interest": 40},
+        "transitions": {
+          "civil_conflict": {"condition": {"social_cohesion": {"<": 25}}},
+          "mediation_attempt": {"condition": {"political_stability": {">=": 30}}}
+        }
+      },
+      "investigation_intensifies": {
+        "description": "Sarah's disappearance galvanizes the investigation. Citizens form search parties and demand answers, uncovering more evidence",
+        "world_changes": {"public_interest": 45, "social_cohesion": 10, "conspiracy_evidence": 25, "political_stability": -15},
+        "transitions": {
+          "citizen_tribunal": {"condition": {"public_interest": {">=": 95}}},
+          "hartwell_counterattack": {"condition": {"political_stability": {"<": 35}}}
+        }
+      },
+      "intimidation_escalates": {
+        "description": "The Hartwells escalate their intimidation campaign, but it backfires as more citizens witness the heavy-handed tactics",
+        "world_changes": {"social_cohesion": -15, "public_interest": 35, "political_stability": -10},
+        "transitions": {
+          "resistance_movement": {"condition": {"public_interest": {">=": 85}}},
+          "fear_spreads": {"condition": {"social_cohesion": {"<": 30}}}
+        }
+      },
+      "federal_intervention": {
+        "description": "Federal investigators arrive, taking control of the investigation and placing the town under federal oversight",
+        "world_changes": {"political_stability": -45, "social_cohesion": 15, "economy_health": -20},
+        "transitions": {
+          "the_federal_takeover": {"condition": {"political_stability": {"<": 10}}}
+        }
+      },
+      "local_uprising": {
+        "description": "Citizens organize massive protests demanding accountability, with the community united in seeking justice",
+        "world_changes": {"social_cohesion": 20, "public_interest": 60, "political_stability": -40},
+        "transitions": {
+          "the_peoples_justice": {"condition": {"social_cohesion": {">=": 60}}}
+        }
+      },
+      "community_rallies": {
+        "description": "The pressure campaign backfires spectacularly as citizens rally around Elena, forming a protective network and demanding transparency",
+        "world_changes": {"social_cohesion": 25, "public_interest": 50, "political_stability": -20},
+        "transitions": {
+          "democratic_resolution": {"condition": {"social_cohesion": {">=": 65}}},
+          "final_showdown": {"condition": {"public_interest": {">=": 95}}}
+        }
+      },
+      "suppression_succeeds": {
+        "description": "The Hartwell campaign successfully suppresses the story. Key witnesses are silenced, evidence disappears, and the investigation stalls",
+        "world_changes": {"political_stability": 15, "public_interest": -25, "social_cohesion": -20},
+        "transitions": {
+          "the_cover_up": {"condition": {"public_interest": {"<": 60}}}
+        }
+      },
+      "public_revelation": {
+        "description": "Elena releases all evidence publicly, creating a media firestorm that cannot be contained or suppressed",
+        "world_changes": {"truth_revealed": true, "public_interest": 65, "political_stability": -50},
+        "transitions": {
+          "the_peoples_justice": {"condition": {"social_cohesion": {">=": 50}}},
+          "the_federal_takeover": {"condition": {"political_stability": {"<": 5}}}
+        }
+      },
+      "final_confrontation": {
+        "description": "Elena confronts Judge Hartwell directly with the evidence, demanding he face the consequences of his actions",
+        "world_changes": {"political_stability": -30, "public_interest": 50},
+        "transitions": {
+          "the_confession": {"condition": {"social_cohesion": {">=": 50}}},
+          "the_defiance": {"condition": {"social_cohesion": {"<": 50}}}
+        }
+      },
+      "protection_network": {
+        "description": "Citizens form a protection network around Elena, ensuring her safety while she continues gathering evidence",
+        "world_changes": {"social_cohesion": 15, "public_interest": 40, "conspiracy_evidence": 20},
+        "transitions": {
+          "citizen_tribunal": {"condition": {"public_interest": {">=": 90}}},
+          "democratic_resolution": {"condition": {"social_cohesion": {">=": 60}}}
+        }
+      },
+      "isolation_fear": {
+        "description": "Elena becomes increasingly isolated as fear spreads through the community, but she refuses to give up",
+        "world_changes": {"social_cohesion": -20, "public_interest": 25, "political_stability": 5},
+        "transitions": {
+          "lone_crusader": {"condition": {"public_interest": {">=": 80}}},
+          "the_cover_up": {"condition": {"social_cohesion": {"<": 25}}}
+        }
+      },
+      "civil_conflict": {
+        "description": "The town erupts in open conflict between pro and anti-Hartwell factions, with protests turning violent",
+        "world_changes": {"social_cohesion": -40, "political_stability": -35, "economy_health": -25},
+        "transitions": {
+          "the_federal_takeover": {"condition": {"political_stability": {"<": 5}}}
+        }
+      },
+      "mediation_attempt": {
+        "description": "Community leaders attempt to mediate between the factions, seeking a peaceful resolution to the crisis",
+        "world_changes": {"social_cohesion": 10, "political_stability": 5, "public_interest": 35},
+        "transitions": {
+          "democratic_resolution": {"condition": {"social_cohesion": {">=": 55}}},
+          "mediation_fails": {"condition": {"social_cohesion": {"<": 55}}}
+        }
+      },
+      "citizen_tribunal": {
+        "description": "Citizens organize their own tribunal to hear evidence and determine the truth, bypassing official channels",
+        "world_changes": {"social_cohesion": 30, "public_interest": 55, "political_stability": -25},
+        "transitions": {
+          "the_peoples_justice": {"condition": {"social_cohesion": {">=": 65}}}
+        }
+      },
+      "hartwell_counterattack": {
+        "description": "The Hartwells launch a desperate counterattack, using all their remaining influence to destroy their accusers",
+        "world_changes": {"social_cohesion": -25, "political_stability": -20, "public_interest": 45},
+        "transitions": {
+          "final_showdown": {"condition": {"public_interest": {">=": 90}}},
+          "pyrrhic_victory": {"condition": {"social_cohesion": {"<": 30}}}
+        }
+      },
+      "resistance_movement": {
+        "description": "A grassroots resistance movement forms, organizing boycotts and protests against Hartwell-connected businesses",
+        "world_changes": {"social_cohesion": 20, "public_interest": 50, "economy_health": -15, "political_stability": -15},
+        "transitions": {
+          "the_peoples_justice": {"condition": {"social_cohesion": {">=": 60}}},
+          "economic_warfare": {"condition": {"economy_health": {"<": 30}}}
+        }
+      },
+      "fear_spreads": {
+        "description": "Fear paralyzes the community as the Hartwells demonstrate their power to destroy anyone who opposes them",
+        "world_changes": {"social_cohesion": -30, "public_interest": -15, "political_stability": 10},
+        "transitions": {
+          "the_cover_up": {"condition": {"public_interest": {"<": 65}}}
+        }
+      },
+      "democratic_resolution": {
+        "description": "The community comes together to democratically address the corruption through proper channels and reforms",
+        "world_changes": {"social_cohesion": 35, "political_stability": 20, "public_interest": 45},
+        "transitions": {
+          "the_healing": {"condition": {"social_cohesion": {">=": 70}}}
+        }
+      },
+      "final_showdown": {
+        "description": "The conflict reaches its climax as all evidence is laid bare and the community must choose its future",
+        "world_changes": {"public_interest": 70, "political_stability": -45},
+        "transitions": {
+          "the_peoples_justice": {"condition": {"social_cohesion": {">=": 45}}},
+          "pyrrhic_victory": {"condition": {"social_cohesion": {"<": 45}}}
+        }
+      },
+      "lone_crusader": {
+        "description": "Elena continues her fight alone, becoming a symbol of resistance against corruption despite personal cost",
+        "world_changes": {"public_interest": 45, "social_cohesion": -10, "political_stability": -15},
+        "transitions": {
+          "martyrdom": {"condition": {"public_interest": {">=": 85}}},
+          "the_cover_up": {"condition": {"public_interest": {"<": 85}}}
+        }
+      },
+      "mediation_fails": {
+        "description": "The mediation attempt collapses as neither side will compromise, deepening the community divide",
+        "world_changes": {"social_cohesion": -20, "political_stability": -15, "public_interest": 40},
+        "transitions": {
+          "pyrrhic_victory": {"condition": {"social_cohesion": {"<": 35}}}
+        }
+      },
+      "economic_warfare": {
+        "description": "The resistance movement's economic pressure creates widespread hardship, forcing a final confrontation",
+        "world_changes": {"economy_health": -20, "social_cohesion": -15, "political_stability": -25},
+        "transitions": {
+          "pyrrhic_victory": {"condition": {"economy_health": {"<": 25}}}
+        }
+      },
+      "martyrdom": {
+        "description": "Elena's sacrifice inspires others to continue the fight, but at great personal cost to her and her family",
+        "world_changes": {"public_interest": 60, "social_cohesion": 15, "political_stability": -30},
+        "transitions": {
+          "the_martyrs_legacy": {"condition": {"public_interest": {">=": 90}}}
+        }
+      },
+      "the_confession": {
+        "description": "Judge Hartwell, overwhelmed by evidence and community pressure, confesses to decades of corruption. He reveals the full scope of the conspiracy, names co-conspirators, and agrees to make restitution. The town begins a painful but necessary healing process, implementing new oversight systems and rebuilding trust in local government.",
+        "world_changes": {"social_cohesion": 40, "political_stability": 25, "economy_health": 10, "town_budget": 100000, "public_interest": 30},
+        "transitions": {}
+      },
+      "the_defiance": {
+        "description": "Judge Hartwell defiantly denies all charges and uses his remaining influence to fight back viciously. The town becomes a battleground of lawsuits, counter-accusations, and bitter divisions. While some truth emerges, the community is left scarred and divided, with the Hartwells maintaining power through fear and legal maneuvering.",
+        "world_changes": {"social_cohesion": -35, "political_stability": -25, "economy_health": -20, "public_interest": 45, "town_budget": -50000},
+        "transitions": {}
+      },
+      "the_federal_takeover": {
+        "description": "Federal authorities take complete control of the town's government after local institutions collapse. While corruption is rooted out efficiently, the community loses its autonomy and identity. The town becomes a cautionary tale of what happens when local democracy fails, with federal oversight lasting for years.",
+        "world_changes": {"political_stability": 30, "social_cohesion": -20, "economy_health": -15, "public_interest": -10, "town_budget": 25000},
+        "transitions": {}
+      },
+      "the_peoples_justice": {
+        "description": "The community unites to demand accountability and implements grassroots reforms. Citizens take control of their local government, establishing new transparency measures and democratic processes. The Hartwells face justice through community action, and the town emerges stronger and more unified than ever before.",
+        "world_changes": {"social_cohesion": 50, "political_stability": 15, "economy_health": 15, "public_interest": 40, "town_budget": 75000},
+        "transitions": {}
+      },
+      "the_cover_up": {
+        "description": "The corruption is successfully covered up through intimidation, bribery, and the destruction of evidence. Elena and other whistleblowers are silenced or discredited. The Hartwells maintain their power, but the town's soul is corrupted. Citizens live under a shadow of fear, knowing the truth but powerless to act on it.",
+        "world_changes": {"political_stability": 20, "social_cohesion": -30, "economy_health": -10, "public_interest": -20, "town_budget": -25000},
+        "transitions": {}
+      },
+      "the_healing": {
+        "description": "Through democratic processes and community dialogue, the town addresses the corruption while maintaining social cohesion. Reforms are implemented gradually with broad consensus, the Hartwells face appropriate consequences, and the community emerges with stronger institutions and renewed faith in local democracy.",
+        "world_changes": {"social_cohesion": 45, "political_stability": 30, "economy_health": 20, "public_interest": 25, "town_budget": 60000},
+        "transitions": {}
+      },
+      "pyrrhic_victory": {
+        "description": "The truth about the corruption emerges, but at devastating cost to the community. The investigation and its aftermath have torn the town apart, destroyed the local economy, and left deep wounds that may never heal. While justice is served, everyone questions whether the price was worth paying.",
+        "world_changes": {"social_cohesion": -25, "political_stability": -15, "economy_health": -30, "public_interest": 35, "town_budget": -40000},
+        "transitions": {}
+      },
+      "the_martyrs_legacy": {
+        "description": "Elena's sacrifice becomes a rallying cry for reform movements across the region. While she pays a heavy personal price, her courage inspires lasting change that extends far beyond the town. The corruption is exposed, but the victory is bittersweet, achieved through great personal sacrifice.",
+        "world_changes": {"social_cohesion": 25, "political_stability": 10, "economy_health": 5, "public_interest": 50, "town_budget": 40000},
+        "transitions": {}
+      }
+    }
+  }
+}

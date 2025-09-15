@@ -1,0 +1,141 @@
+{
+  "id": "coffee_shop_rivalry",
+  "name": "The Great Coffee Shop War",
+  "priority": 5,
+  "activation_conditions": {
+    "world_state": {
+      "economy_health": {">=": 50},
+      "turn_number": {">=": 3}
+    }
+  },
+  "character_recruitment": {
+    "established_owner": {"name": "Sarah Chen"},
+    "new_competitor": {"condition": {"role": "entrepreneur", "ambition": {">=": 6}}},
+    "loyal_customers": {"condition": {"location": "main_street", "count": 2}}
+  },
+  "dependencies": {
+    "wait_for_completion": [],
+    "explicit_triggers": []
+  },
+  "narrative_graph": {
+    "start_node": "new_shop_opens",
+    "nodes": {
+      "new_shop_opens": {
+        "description": "A trendy new coffee shop opens across from the established local favorite",
+        "world_changes": {"economy_health": 2, "public_interest": 5},
+        "transitions": {
+          "parking_dispute": {"condition": {"social_cohesion": {"<": 75}}},
+          "friendly_competition": {"condition": {"economy_health": {">=": 55}}}
+        }
+      },
+      "parking_dispute": {
+        "description": "Customers complain about limited parking as both shops get busy",
+        "world_changes": {"social_cohesion": -3, "public_interest": 10},
+        "transitions": {
+          "neighbor_complaints": {"condition": {"social_cohesion": {"<": 70}}},
+          "parking_solution": {"condition": {"political_stability": {">=": 65}}}
+        }
+      },
+      "friendly_competition": {
+        "description": "Both shops try to outdo each other with specialty drinks and events",
+        "world_changes": {"economy_health": 3, "social_cohesion": 2},
+        "transitions": {
+          "escalating_rivalry": {"condition": {"public_interest": {">=": 50}}},
+          "collaboration": {"condition": {"social_cohesion": {">=": 75}}}
+        }
+      },
+      "neighbor_complaints": {
+        "description": "Residents complain to city council about noise and traffic from coffee shops",
+        "world_changes": {"political_stability": -5, "social_cohesion": -5, "public_interest": 15},
+        "transitions": {
+          "zoning_battle": {"condition": {"political_stability": {"<": 60}}},
+          "compromise_hours": {"condition": {"social_cohesion": {">=": 65}}}
+        }
+      },
+      "escalating_rivalry": {
+        "description": "Coffee shops engage in increasingly petty competitive tactics",
+        "world_changes": {"social_cohesion": -4, "public_interest": 20, "economy_health": -2},
+        "transitions": {
+          "sabotage_accusations": {"condition": {"social_cohesion": {"<": 65}}},
+          "media_attention": {"condition": {"public_interest": {">=": 60}}}
+        }
+      },
+      "zoning_battle": {
+        "description": "City council debates new restrictions on downtown businesses",
+        "world_changes": {"political_stability": -8, "economy_health": -5, "public_interest": 25},
+        "transitions": {
+          "business_exodus": {"condition": {"economy_health": {"<": 45}}},
+          "political_division": {"condition": {"political_stability": {"<": 60}}}
+        }
+      },
+      "sabotage_accusations": {
+        "description": "Shop owners publicly accuse each other of underhanded tactics",
+        "world_changes": {"social_cohesion": -8, "political_stability": -3, "public_interest": 30, "conspiracy_evidence": 3},
+        "transitions": {
+          "lawsuit_filed": {"condition": {"social_cohesion": {"<": 60}}},
+          "community_mediation": {"condition": {"public_interest": {">=": 70}}}
+        }
+      },
+      "media_attention": {
+        "description": "Local news covers the 'coffee war' bringing unwanted scrutiny to town",
+        "world_changes": {"public_interest": 35, "social_cohesion": -5, "mayor_approval": -5},
+        "transitions": {
+          "tourist_curiosity": {"condition": {"public_interest": {">=": 75}}},
+          "reputation_damage": {"condition": {"social_cohesion": {"<": 65}}}
+        }
+      },
+      "parking_solution": {
+        "description": "City creates shared parking but charges fees that hurt both businesses",
+        "world_changes": {"economy_health": -3, "political_stability": 2, "town_budget": 5000},
+        "transitions": {}
+      },
+      "compromise_hours": {
+        "description": "Shops agree to limit hours but lose evening customers to chain stores",
+        "world_changes": {"social_cohesion": 3, "economy_health": -4},
+        "transitions": {}
+      },
+      "collaboration": {
+        "description": "Shop owners realize they're stronger together and plan joint events",
+        "world_changes": {"economy_health": 4, "social_cohesion": 6},
+        "transitions": {
+          "partnership_established": {"condition": {"turn_number": {">=": 1}}}
+        }
+      },
+      "business_exodus": {
+        "description": "New regulations drive several downtown businesses to relocate",
+        "world_changes": {"economy_health": -12, "political_stability": -10, "mayor_approval": -15},
+        "transitions": {}
+      },
+      "political_division": {
+        "description": "Coffee shop dispute splits city council, but Sarah Chen realizes both sides are being fed talking points by the same consulting firm - owned by Judge Hartwell's daughter",
+        "world_changes": {"political_stability": -12, "social_cohesion": -8, "election_season": true, "conspiracy_evidence": 30},
+        "transitions": {}
+      },
+      "lawsuit_filed": {
+        "description": "Legal battle between shop owners becomes expensive public spectacle",
+        "world_changes": {"social_cohesion": -10, "economy_health": -8, "public_interest": 40},
+        "transitions": {}
+      },
+      "community_mediation": {
+        "description": "Residents organize mediation but it reveals deeper business practice issues",
+        "world_changes": {"social_cohesion": 2, "political_stability": -3, "public_interest": 25},
+        "transitions": {}
+      },
+      "tourist_curiosity": {
+        "description": "Media attention brings tourists but also exposes town's petty conflicts",
+        "world_changes": {"economy_health": 6, "social_cohesion": -8, "public_interest": 45},
+        "transitions": {}
+      },
+      "reputation_damage": {
+        "description": "Town becomes known for petty business disputes rather than community spirit",
+        "world_changes": {"social_cohesion": -12, "mayor_approval": -10, "economy_health": -5},
+        "transitions": {}
+      },
+      "partnership_established": {
+        "description": "Coffee shops merge operations but some see it as eliminating competition",
+        "world_changes": {"economy_health": 3, "social_cohesion": 2, "political_stability": -2},
+        "transitions": {}
+      }
+    }
+  }
+}

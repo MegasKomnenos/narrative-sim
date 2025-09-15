@@ -1,0 +1,164 @@
+{
+  "id": "religious_controversy",
+  "name": "Religious Freedom Dispute",
+  "priority": 6,
+  "activation_conditions": {
+    "world_state": {
+      "social_cohesion": {"<": 50},
+      "public_interest": {">=": 60}
+    }
+  },
+  "character_recruitment": {
+    "religious_leader": {"condition": {"charisma": {">=": 8}, "integrity": {">=": 7}}},
+    "secular_activist": {"condition": {"ambition": {">=": 7}, "cunning": {">=": 6}}},
+    "moderate_voice": {"condition": {"role": "teacher", "integrity": {">=": 8}}},
+    "concerned_citizens": {"condition": {"location": "residential", "count": 3}}
+  },
+  "dependencies": {
+    "wait_for_completion": [],
+    "explicit_triggers": []
+  },
+  "narrative_graph": {
+    "start_node": "religious_proposal",
+    "nodes": {
+      "religious_proposal": {
+        "description": "Religious group proposes public display or policy change",
+        "world_changes": {"public_interest": 50, "social_cohesion": -5},
+        "transitions": {
+          "community_support": {"condition": {"social_cohesion": {">=": 50}}},
+          "secular_opposition": {"condition": {"public_interest": {">=": 70}}}
+        }
+      },
+      "community_support": {
+        "description": "Many residents support the religious proposal",
+        "world_changes": {"social_cohesion": 10, "political_stability": 5},
+        "transitions": {
+          "peaceful_implementation": {"condition": {"political_stability": {">=": 55}}}
+        }
+      },
+      "secular_opposition": {
+        "description": "Secular groups organize against religious influence in public sphere",
+        "world_changes": {"social_cohesion": -15, "public_interest": 80, "political_stability": -10},
+        "transitions": {
+          "legal_challenge": {"condition": {"public_interest": {">=": 85}}},
+          "public_debate": {"condition": {"social_cohesion": {">=": 35}}}
+        }
+      },
+      "peaceful_implementation": {
+        "description": "Religious proposal implemented without major conflict",
+        "world_changes": {"social_cohesion": 15, "political_stability": 10},
+        "transitions": {}
+      },
+      "legal_challenge": {
+        "description": "Secular groups file lawsuit over separation of church and state",
+        "world_changes": {"political_stability": -20, "town_budget": -15000, "public_interest": 90},
+        "transitions": {
+          "court_ruling": {"condition": {"political_stability": {">=": 30}}},
+          "community_polarization": {"condition": {"social_cohesion": {"<": 30}}}
+        }
+      },
+      "public_debate": {
+        "description": "Town holds public forums on religious freedom issues",
+        "world_changes": {"public_interest": 85, "social_cohesion": -5, "political_stability": -5},
+        "transitions": {
+          "moderate_compromise": {"condition": {"social_cohesion": {">=": 40}}},
+          "heated_confrontation": {"condition": {"public_interest": {">=": 95}}}
+        }
+      },
+      "court_ruling": {
+        "description": "Legal system rules on religious freedom case",
+        "world_changes": {"political_stability": 10, "public_interest": 60},
+        "transitions": {
+          "religious_victory": {"condition": {"social_cohesion": {">=": 45}}},
+          "secular_victory": {"condition": {"social_cohesion": {"<": 40}}}
+        }
+      },
+      "community_polarization": {
+        "description": "Religious controversy deeply divides the community",
+        "world_changes": {"social_cohesion": -25, "political_stability": -20},
+        "transitions": {
+          "religious_exodus": {"condition": {"social_cohesion": {"<": 20}}},
+          "healing_efforts": {"condition": {"political_stability": {">=": 25}}}
+        }
+      },
+      "moderate_compromise": {
+        "description": "Reasonable voices find middle ground solution",
+        "world_changes": {"social_cohesion": 15, "political_stability": 10, "public_interest": 50},
+        "transitions": {}
+      },
+      "heated_confrontation": {
+        "description": "Public debates become angry confrontations",
+        "world_changes": {"social_cohesion": -20, "political_stability": -15, "public_interest": 95},
+        "transitions": {
+          "violence_erupts": {"condition": {"social_cohesion": {"<": 25}}},
+          "emergency_mediation": {"condition": {"political_stability": {">=": 30}}}
+        }
+      },
+      "religious_victory": {
+        "description": "Courts rule in favor of religious expression rights",
+        "world_changes": {"social_cohesion": 10, "political_stability": 5},
+        "transitions": {
+          "secular_resentment": {"condition": {"public_interest": {">=": 80}}}
+        }
+      },
+      "secular_victory": {
+        "description": "Courts enforce strict separation of church and state",
+        "world_changes": {"social_cohesion": -10, "political_stability": 5},
+        "transitions": {
+          "religious_resentment": {"condition": {"social_cohesion": {"<": 35}}}
+        }
+      },
+      "religious_exodus": {
+        "description": "Religious families leave town due to hostility",
+        "world_changes": {"social_cohesion": -15, "economy_health": -10, "political_stability": 10},
+        "transitions": {}
+      },
+      "healing_efforts": {
+        "description": "Community leaders work to heal religious divisions",
+        "world_changes": {"social_cohesion": 10, "political_stability": 10},
+        "transitions": {
+          "interfaith_dialogue": {"condition": {"social_cohesion": {">=": 45}}}
+        }
+      },
+      "violence_erupts": {
+        "description": "Religious tensions explode into physical confrontations",
+        "world_changes": {"social_cohesion": -30, "political_stability": -25, "economy_health": -15},
+        "transitions": {
+          "martial_response": {"condition": {"political_stability": {"<": 15}}}
+        }
+      },
+      "emergency_mediation": {
+        "description": "Outside mediators brought in to defuse religious conflict",
+        "world_changes": {"social_cohesion": 5, "political_stability": 10, "town_budget": -10000},
+        "transitions": {
+          "mediated_settlement": {"condition": {"social_cohesion": {">=": 35}}}
+        }
+      },
+      "secular_resentment": {
+        "description": "Secular residents feel marginalized by religious victory",
+        "world_changes": {"social_cohesion": -10, "political_stability": -5},
+        "transitions": {}
+      },
+      "religious_resentment": {
+        "description": "Religious residents feel persecuted by secular victory",
+        "world_changes": {"social_cohesion": -15, "political_stability": -10},
+        "transitions": {}
+      },
+      "interfaith_dialogue": {
+        "description": "Different religious and secular groups engage in respectful dialogue",
+        "world_changes": {"social_cohesion": 20, "political_stability": 15},
+        "transitions": {}
+      },
+      "martial_response": {
+        "description": "Authorities impose emergency measures to stop religious violence",
+        "world_changes": {"political_stability": 15, "social_cohesion": -25},
+        "transitions": {}
+      },
+      "mediated_settlement": {
+        "description": "Professional mediation helps resolve religious dispute",
+        "world_changes": {"social_cohesion": 15, "political_stability": 15},
+        "transitions": {}
+      }
+    }
+  }
+}

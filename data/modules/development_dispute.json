@@ -1,0 +1,258 @@
+{
+  "id": "development_dispute",
+  "name": "Controversial Development Project",
+  "priority": 6,
+  "activation_conditions": {
+    "world_state": {
+      "economy_health": {">=": 40},
+      "turn_number": {">=": 4}
+    }
+  },
+  "character_recruitment": {
+    "developer": {"condition": {"role": "business_owner", "ambition": {">=": 8}}},
+    "environmentalist": {"condition": {"integrity": {">=": 8}, "charisma": {">=": 6}}},
+    "planning_official": {"condition": {"role": "planner", "cunning": {">=": 5}}},
+    "affected_residents": {"condition": {"location": "residential", "count": 5}}
+  },
+  "dependencies": {
+    "wait_for_completion": [],
+    "explicit_triggers": []
+  },
+  "narrative_graph": {
+    "start_node": "project_announced",
+    "nodes": {
+      "project_announced": {
+        "description": "A major development project is proposed for the town outskirts",
+        "world_changes": {"public_interest": 40, "economy_health": 5},
+        "transitions": {
+          "environmental_concerns": {"condition": {"social_cohesion": {">=": 60}}},
+          "economic_enthusiasm": {"condition": {"economy_health": {">=": 50}}}
+        }
+      },
+      "environmental_concerns": {
+        "description": "Citizens raise concerns about environmental impact",
+        "world_changes": {"social_cohesion": 10, "public_interest": 60},
+        "transitions": {
+          "impact_study_demanded": {"condition": {"public_interest": {">=": 70}}},
+          "developer_pushback": {"condition": {"economy_health": {">=": 60}}}
+        }
+      },
+      "economic_enthusiasm": {
+        "description": "Many residents excited about jobs and economic growth",
+        "world_changes": {"economy_health": 10, "social_cohesion": -5},
+        "transitions": {
+          "fast_track_approval": {"condition": {"political_stability": {">=": 60}}},
+          "community_division": {"condition": {"social_cohesion": {"<": 50}}}
+        }
+      },
+      "impact_study_demanded": {
+        "description": "Environmental groups demand comprehensive impact assessment",
+        "world_changes": {"political_stability": -5, "public_interest": 70},
+        "transitions": {
+          "study_commissioned": {"condition": {"political_stability": {">=": 50}}},
+          "legal_challenge": {"condition": {"social_cohesion": {">=": 70}}}
+        }
+      },
+      "developer_pushback": {
+        "description": "Developer threatens to withdraw if faced with delays",
+        "world_changes": {"economy_health": -10, "political_stability": -10},
+        "transitions": {
+          "political_pressure": {"condition": {"economy_health": {"<": 40}}},
+          "compromise_negotiations": {"condition": {"social_cohesion": {">=": 60}}}
+        }
+      },
+      "fast_track_approval": {
+        "description": "City council approves project with minimal review",
+        "world_changes": {"economy_health": 15, "social_cohesion": -15, "political_stability": -10},
+        "transitions": {
+          "construction_begins": {"condition": {"economy_health": {">=": 60}}},
+          "protest_movement": {"condition": {"social_cohesion": {"<": 40}}}
+        }
+      },
+      "community_division": {
+        "description": "Town splits between development supporters and opponents",
+        "world_changes": {"social_cohesion": -20, "public_interest": 80},
+        "transitions": {
+          "heated_town_halls": {"condition": {"public_interest": {">=": 90}}},
+          "political_maneuvering": {"condition": {"political_stability": {">=": 40}}}
+        }
+      },
+      "study_commissioned": {
+        "description": "Independent environmental impact study is ordered",
+        "world_changes": {"political_stability": 5, "economy_health": -5},
+        "transitions": {
+          "study_reveals_problems": {"condition": {"social_cohesion": {">=": 60}}},
+          "study_gives_clearance": {"condition": {"economy_health": {">=": 45}}}
+        }
+      },
+      "legal_challenge": {
+        "description": "Environmental groups file lawsuit to stop development",
+        "world_changes": {"political_stability": -15, "economy_health": -10, "public_interest": 85},
+        "transitions": {
+          "court_injunction": {"condition": {"social_cohesion": {">=": 70}}},
+          "legal_defeat": {"condition": {"economy_health": {">=": 50}}}
+        }
+      },
+      "political_pressure": {
+        "description": "Economic concerns force politicians to support development",
+        "world_changes": {"political_stability": 10, "social_cohesion": -10},
+        "transitions": {
+          "fast_track_approval": {"condition": {"political_stability": {">=": 60}}}
+        }
+      },
+      "compromise_negotiations": {
+        "description": "Stakeholders attempt to find middle ground solution",
+        "world_changes": {"social_cohesion": 5, "political_stability": 5},
+        "transitions": {
+          "modified_project": {"condition": {"social_cohesion": {">=": 65}}},
+          "negotiations_fail": {"condition": {"public_interest": {">=": 80}}}
+        }
+      },
+      "construction_begins": {
+        "description": "Development proceeds despite ongoing opposition",
+        "world_changes": {"economy_health": 20, "social_cohesion": -25},
+        "transitions": {
+          "sabotage_incidents": {"condition": {"social_cohesion": {"<": 30}}},
+          "grudging_acceptance": {"condition": {"economy_health": {">=": 70}}}
+        }
+      },
+      "protest_movement": {
+        "description": "Organized protests attempt to halt construction",
+        "world_changes": {"social_cohesion": -15, "political_stability": -20, "public_interest": 90},
+        "transitions": {
+          "police_intervention": {"condition": {"political_stability": {">=": 30}}},
+          "civil_disobedience": {"condition": {"social_cohesion": {"<": 25}}}
+        }
+      },
+      "heated_town_halls": {
+        "description": "Public meetings become contentious battlegrounds",
+        "world_changes": {"social_cohesion": -25, "political_stability": -15},
+        "transitions": {
+          "recall_movement": {"condition": {"social_cohesion": {"<": 30}}},
+          "mediation_attempt": {"condition": {"political_stability": {">=": 35}}}
+        }
+      },
+      "political_maneuvering": {
+        "description": "Politicians try to navigate between competing interests",
+        "world_changes": {"political_stability": -5, "mayor_approval": -10},
+        "transitions": {
+          "compromise_negotiations": {"condition": {"mayor_approval": {">=": 40}}},
+          "political_crisis": {"condition": {"mayor_approval": {"<": 30}}}
+        }
+      },
+      "study_reveals_problems": {
+        "description": "Environmental study finds significant ecological risks",
+        "world_changes": {"social_cohesion": 15, "economy_health": -15, "public_interest": 70},
+        "transitions": {
+          "project_cancelled": {"condition": {"social_cohesion": {">=": 70}}},
+          "developer_lawsuit": {"condition": {"economy_health": {"<": 30}}}
+        }
+      },
+      "study_gives_clearance": {
+        "description": "Environmental study approves project with conditions",
+        "world_changes": {"economy_health": 10, "social_cohesion": -5, "political_stability": 10},
+        "transitions": {
+          "modified_project": {"condition": {"social_cohesion": {">=": 50}}}
+        }
+      },
+      "court_injunction": {
+        "description": "Court halts development pending environmental review",
+        "world_changes": {"economy_health": -20, "social_cohesion": 20, "political_stability": -10},
+        "transitions": {
+          "developer_withdraws": {"condition": {"economy_health": {"<": 25}}}
+        }
+      },
+      "legal_defeat": {
+        "description": "Courts rule in favor of development proceeding",
+        "world_changes": {"economy_health": 15, "social_cohesion": -20, "political_stability": 5},
+        "transitions": {
+          "construction_begins": {"condition": {"economy_health": {">=": 55}}}
+        }
+      },
+      "modified_project": {
+        "description": "Compromise results in scaled-back, environmentally friendly development",
+        "world_changes": {"economy_health": 10, "social_cohesion": 15, "political_stability": 10},
+        "transitions": {}
+      },
+      "negotiations_fail": {
+        "description": "Stakeholders cannot reach agreement on compromise",
+        "world_changes": {"social_cohesion": -15, "political_stability": -10},
+        "transitions": {
+          "legal_challenge": {"condition": {"social_cohesion": {">=": 50}}}
+        }
+      },
+      "sabotage_incidents": {
+        "description": "Extremists resort to sabotaging construction equipment",
+        "world_changes": {"social_cohesion": -30, "political_stability": -25, "economy_health": -10},
+        "transitions": {
+          "security_crackdown": {"condition": {"political_stability": {">=": 20}}}
+        }
+      },
+      "grudging_acceptance": {
+        "description": "Economic benefits gradually win over some opponents",
+        "world_changes": {"social_cohesion": 10, "economy_health": 15},
+        "transitions": {}
+      },
+      "police_intervention": {
+        "description": "Police break up protests with arrests",
+        "world_changes": {"social_cohesion": -20, "political_stability": 5},
+        "transitions": {
+          "civil_disobedience": {"condition": {"social_cohesion": {"<": 30}}}
+        }
+      },
+      "civil_disobedience": {
+        "description": "Protesters escalate to blocking construction sites",
+        "world_changes": {"social_cohesion": -25, "political_stability": -20, "economy_health": -15},
+        "transitions": {
+          "security_crackdown": {"condition": {"political_stability": {">=": 25}}}
+        }
+      },
+      "recall_movement": {
+        "description": "Citizens organize to recall pro-development officials",
+        "world_changes": {"political_stability": -30, "mayor_approval": -20},
+        "transitions": {
+          "leadership_change": {"condition": {"mayor_approval": {"<": 20}}}
+        }
+      },
+      "mediation_attempt": {
+        "description": "Outside mediator brought in to resolve dispute",
+        "world_changes": {"social_cohesion": 5, "political_stability": 5},
+        "transitions": {
+          "compromise_negotiations": {"condition": {"social_cohesion": {">=": 45}}}
+        }
+      },
+      "political_crisis": {
+        "description": "Development dispute triggers broader political upheaval",
+        "world_changes": {"political_stability": -25, "mayor_approval": -25, "social_cohesion": -15},
+        "transitions": {
+          "leadership_change": {"condition": {"political_stability": {"<": 20}}}
+        }
+      },
+      "project_cancelled": {
+        "description": "Environmental concerns force cancellation of development",
+        "world_changes": {"social_cohesion": 25, "economy_health": -25, "political_stability": -5},
+        "transitions": {}
+      },
+      "developer_lawsuit": {
+        "description": "Developer's lawsuit reveals a paper trail: the 'independent' environmental study was conducted by Hartwell Environmental Services, the 'competitive' bidding process had only one real bidder, and the city attorney who approved it all is Judge Hartwell's son-in-law",
+        "world_changes": {"economy_health": -20, "political_stability": -15, "town_budget": -50000, "conspiracy_evidence": 35},
+        "transitions": {}
+      },
+      "developer_withdraws": {
+        "description": "Legal costs force developer to abandon project",
+        "world_changes": {"economy_health": -15, "social_cohesion": 15},
+        "transitions": {}
+      },
+      "security_crackdown": {
+        "description": "Harsh security measures imposed to protect construction",
+        "world_changes": {"social_cohesion": -35, "political_stability": 10, "economy_health": 5},
+        "transitions": {}
+      },
+      "leadership_change": {
+        "description": "Political upheaval leads to new leadership",
+        "world_changes": {"political_stability": 15, "mayor_approval": 40, "social_cohesion": 10},
+        "transitions": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "mayoral_election",
+  "name": "Mayoral Election Drama",
+  "priority": 8,
+  "activation_conditions": {
+    "world_state": {
+      "election_season": true,
+      "mayor_approval": {"<": 50}
+    }
+  },
+  "character_recruitment": {
+    "incumbent": {"name": "Mayor Patricia Wells"},
+    "challenger": {"condition": {"role": "business_owner", "ambition": {">=": 7}}},
+    "supporters": {"condition": {"location": "town_center", "count": 3}}
+  },
+  "dependencies": {
+    "wait_for_completion": [],
+    "explicit_triggers": []
+  },
+  "narrative_graph": {
+    "start_node": "campaign_announcement",
+    "nodes": {
+      "campaign_announcement": {
+        "description": "A challenger announces their campaign against the incumbent mayor",
+        "world_changes": {"election_active": true, "public_interest": 60},
+        "transitions": {
+          "heated_campaign": {"condition": {"public_interest": {">=": 50}}},
+          "quiet_campaign": {"condition": {"public_interest": {"<": 50}}}
+        }
+      },
+      "heated_campaign": {
+        "description": "The campaign intensifies with public debates and accusations",
+        "world_changes": {"political_stability": -10, "social_cohesion": -5},
+        "transitions": {
+          "scandal_emerges": {"condition": {"political_stability": {"<": 40}}},
+          "election_day": {"condition": {"turn_number": {">=": 5}}}
+        }
+      },
+      "quiet_campaign": {
+        "description": "A subdued campaign with little public engagement",
+        "world_changes": {"mayor_approval": 5},
+        "transitions": {
+          "election_day": {"condition": {"turn_number": {">=": 3}}}
+        }
+      },
+      "scandal_emerges": {
+        "description": "A scandal rocks the campaign, changing everything",
+        "world_changes": {"mayor_approval": -20, "public_interest": 80},
+        "transitions": {
+          "election_day": {"condition": {"turn_number": {">=": 2}}}
+        }
+      },
+      "election_day": {
+        "description": "The town votes for their next mayor",
+        "world_changes": {"election_active": false, "election_season": false},
+        "transitions": {}
+      }
+    }
+  }
+}

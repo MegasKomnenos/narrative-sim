@@ -1,0 +1,213 @@
+{
+  "id": "environmental_disaster",
+  "name": "Environmental Emergency",
+  "priority": 9,
+  "activation_conditions": {
+    "world_state": {
+      "turn_number": {">=": 8},
+      "economy_health": {">=": 50}
+    }
+  },
+  "character_recruitment": {
+    "emergency_manager": {"condition": {"role": "fire_chief", "integrity": {">=": 8}}},
+    "environmental_scientist": {"condition": {"role": "professor", "charisma": {">=": 6}}},
+    "affected_business": {"condition": {"role": "business_owner", "location": "industrial"}},
+    "health_official": {"condition": {"role": "doctor", "integrity": {">=": 8}}}
+  },
+  "dependencies": {
+    "wait_for_completion": [],
+    "explicit_triggers": []
+  },
+  "narrative_graph": {
+    "start_node": "contamination_discovered",
+    "nodes": {
+      "contamination_discovered": {
+        "description": "Environmental contamination discovered near industrial area",
+        "world_changes": {"social_cohesion": -15, "public_interest": 70, "economy_health": -10},
+        "transitions": {
+          "immediate_response": {"condition": {"political_stability": {">=": 50}}},
+          "cover_up_attempt": {"condition": {"economy_health": {">=": 60}}}
+        }
+      },
+      "immediate_response": {
+        "description": "Authorities quickly mobilize emergency response teams",
+        "world_changes": {"social_cohesion": 10, "political_stability": 5, "town_budget": -25000},
+        "transitions": {
+          "successful_containment": {"condition": {"town_budget": {">=": 30000}}},
+          "resource_shortage": {"condition": {"town_budget": {"<": 30000}}}
+        }
+      },
+      "cover_up_attempt": {
+        "description": "Officials try to minimize public awareness of contamination, but documents reveal the same families profited from both the contamination and the cleanup contracts",
+        "world_changes": {"economy_health": 5, "social_cohesion": -10, "public_interest": 40, "conspiracy_evidence": 20},
+        "transitions": {
+          "whistleblower_leak": {"condition": {"public_interest": {">=": 60}}},
+          "media_investigation": {"condition": {"social_cohesion": {"<": 40}}}
+        }
+      },
+      "successful_containment": {
+        "description": "Quick action prevents spread of contamination",
+        "world_changes": {"social_cohesion": 20, "political_stability": 15, "economy_health": 5},
+        "transitions": {}
+      },
+      "resource_shortage": {
+        "description": "Insufficient funds hamper cleanup efforts",
+        "world_changes": {"social_cohesion": -10, "political_stability": -10, "economy_health": -15},
+        "transitions": {
+          "federal_assistance": {"condition": {"political_stability": {">=": 30}}},
+          "contamination_spreads": {"condition": {"social_cohesion": {"<": 35}}}
+        }
+      },
+      "whistleblower_leak": {
+        "description": "Inside source reveals extent of environmental damage",
+        "world_changes": {"public_interest": 90, "political_stability": -20, "social_cohesion": -15},
+        "transitions": {
+          "public_outrage": {"condition": {"public_interest": {">=": 95}}},
+          "damage_control": {"condition": {"political_stability": {">=": 30}}}
+        }
+      },
+      "media_investigation": {
+        "description": "Journalists uncover environmental cover-up",
+        "world_changes": {"public_interest": 85, "political_stability": -25, "mayor_approval": -30},
+        "transitions": {
+          "scandal_erupts": {"condition": {"mayor_approval": {"<": 20}}},
+          "crisis_management": {"condition": {"political_stability": {">=": 25}}}
+        }
+      },
+      "federal_assistance": {
+        "description": "Federal agencies provide emergency environmental response",
+        "world_changes": {"social_cohesion": 5, "political_stability": 10, "economy_health": -5},
+        "transitions": {
+          "supervised_cleanup": {"condition": {"social_cohesion": {">=": 45}}}
+        }
+      },
+      "contamination_spreads": {
+        "description": "Environmental damage expands affecting more areas",
+        "world_changes": {"social_cohesion": -25, "economy_health": -25, "political_stability": -20},
+        "transitions": {
+          "health_crisis": {"condition": {"social_cohesion": {"<": 25}}},
+          "evacuation_orders": {"condition": {"economy_health": {"<": 25}}}
+        }
+      },
+      "public_outrage": {
+        "description": "Citizens demand immediate action and accountability",
+        "world_changes": {"political_stability": -30, "mayor_approval": -35, "social_cohesion": 15},
+        "transitions": {
+          "leadership_crisis": {"condition": {"mayor_approval": {"<": 15}}},
+          "emergency_action": {"condition": {"social_cohesion": {">=": 50}}}
+        }
+      },
+      "damage_control": {
+        "description": "Officials attempt to manage public relations crisis",
+        "world_changes": {"political_stability": 5, "social_cohesion": -5, "public_interest": 70},
+        "transitions": {
+          "credibility_lost": {"condition": {"public_interest": {">=": 85}}},
+          "partial_recovery": {"condition": {"political_stability": {">=": 40}}}
+        }
+      },
+      "scandal_erupts": {
+        "description": "Environmental cover-up becomes major political scandal",
+        "world_changes": {"political_stability": -35, "mayor_approval": -40, "social_cohesion": -20},
+        "transitions": {
+          "mass_resignations": {"condition": {"political_stability": {"<": 15}}}
+        }
+      },
+      "crisis_management": {
+        "description": "Leadership attempts coordinated response to environmental crisis",
+        "world_changes": {"political_stability": -5, "town_budget": -30000, "social_cohesion": 5},
+        "transitions": {
+          "cleanup_begins": {"condition": {"town_budget": {">=": 25000}}}
+        }
+      },
+      "supervised_cleanup": {
+        "description": "Federal oversight ensures proper environmental remediation",
+        "world_changes": {"social_cohesion": 15, "economy_health": 10, "political_stability": 10},
+        "transitions": {}
+      },
+      "health_crisis": {
+        "description": "Contamination causes public health emergency",
+        "world_changes": {"social_cohesion": -30, "economy_health": -30, "political_stability": -25},
+        "transitions": {
+          "medical_emergency": {"condition": {"social_cohesion": {"<": 20}}}
+        }
+      },
+      "evacuation_orders": {
+        "description": "Authorities order evacuation of contaminated areas",
+        "world_changes": {"economy_health": -35, "social_cohesion": -20, "town_budget": -40000},
+        "transitions": {
+          "refugee_crisis": {"condition": {"town_budget": {"<": 20000}}}
+        }
+      },
+      "leadership_crisis": {
+        "description": "Environmental scandal triggers complete leadership change",
+        "world_changes": {"political_stability": -25, "mayor_approval": 30, "social_cohesion": 20},
+        "transitions": {
+          "reform_government": {"condition": {"social_cohesion": {">=": 60}}}
+        }
+      },
+      "emergency_action": {
+        "description": "Public pressure forces immediate environmental response",
+        "world_changes": {"town_budget": -35000, "social_cohesion": 10, "political_stability": -10},
+        "transitions": {
+          "cleanup_begins": {"condition": {"town_budget": {">=": 20000}}}
+        }
+      },
+      "credibility_lost": {
+        "description": "Public loses trust in official environmental information",
+        "world_changes": {"political_stability": -20, "social_cohesion": -15, "mayor_approval": -25},
+        "transitions": {
+          "independent_oversight": {"condition": {"social_cohesion": {">=": 40}}}
+        }
+      },
+      "partial_recovery": {
+        "description": "Limited success in managing environmental crisis",
+        "world_changes": {"political_stability": 10, "social_cohesion": 5, "economy_health": -5},
+        "transitions": {}
+      },
+      "mass_resignations": {
+        "description": "Environmental scandal forces widespread resignations",
+        "world_changes": {"political_stability": -30, "social_cohesion": 15, "mayor_approval": 25},
+        "transitions": {}
+      },
+      "cleanup_begins": {
+        "description": "Comprehensive environmental remediation starts",
+        "world_changes": {"social_cohesion": 15, "economy_health": 5, "political_stability": 10},
+        "transitions": {
+          "long_term_recovery": {"condition": {"social_cohesion": {">=": 55}}}
+        }
+      },
+      "medical_emergency": {
+        "description": "Contamination-related illnesses overwhelm healthcare system",
+        "world_changes": {"social_cohesion": -35, "economy_health": -35, "political_stability": -30},
+        "transitions": {}
+      },
+      "refugee_crisis": {
+        "description": "Evacuated residents become environmental refugees",
+        "world_changes": {"social_cohesion": -40, "economy_health": -40, "political_stability": -35},
+        "transitions": {}
+      },
+      "reform_government": {
+        "description": "New leadership implements environmental protection reforms",
+        "world_changes": {"political_stability": 25, "social_cohesion": 25, "economy_health": 10},
+        "transitions": {}
+      },
+      "independent_oversight": {
+        "description": "Citizens establish independent environmental monitoring",
+        "world_changes": {"social_cohesion": 20, "political_stability": 5},
+        "transitions": {
+          "community_resilience": {"condition": {"social_cohesion": {">=": 65}}}
+        }
+      },
+      "long_term_recovery": {
+        "description": "Sustained cleanup efforts restore environmental health",
+        "world_changes": {"social_cohesion": 20, "economy_health": 15, "political_stability": 15},
+        "transitions": {}
+      },
+      "community_resilience": {
+        "description": "Environmental crisis strengthens community environmental awareness",
+        "world_changes": {"social_cohesion": 25, "political_stability": 15, "economy_health": 10},
+        "transitions": {}
+      }
+    }
+  }
+}

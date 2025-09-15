@@ -1,0 +1,171 @@
+{
+  "id": "generational_wealth",
+  "name": "Old Money vs New Money",
+  "priority": 4,
+  "activation_conditions": {
+    "world_state": {
+      "economy_health": {">=": 55},
+      "social_cohesion": {"<": 60}
+    }
+  },
+  "character_recruitment": {
+    "old_family": {"condition": {"role": "banker", "cunning": {">=": 7}}},
+    "new_entrepreneur": {"condition": {"role": "entrepreneur", "ambition": {">=": 8}}},
+    "social_climber": {"condition": {"charisma": {">=": 7}, "ambition": {">=": 6}}},
+    "working_class": {"condition": {"location": "industrial", "integrity": {">=": 7}}}
+  },
+  "dependencies": {
+    "wait_for_completion": [],
+    "explicit_triggers": []
+  },
+  "narrative_graph": {
+    "start_node": "new_money_arrives",
+    "nodes": {
+      "new_money_arrives": {
+        "description": "Successful entrepreneur moves to town and displays wealth",
+        "world_changes": {"economy_health": 10, "social_cohesion": -5, "public_interest": 40},
+        "transitions": {
+          "social_acceptance": {"condition": {"social_cohesion": {">=": 55}}},
+          "old_guard_resistance": {"condition": {"economy_health": {">=": 65}}}
+        }
+      },
+      "social_acceptance": {
+        "description": "Established families welcome the newcomer",
+        "world_changes": {"social_cohesion": 10, "economy_health": 5},
+        "transitions": {
+          "elite_integration": {"condition": {"social_cohesion": {">=": 65}}}
+        }
+      },
+      "old_guard_resistance": {
+        "description": "Established wealthy families resist the newcomer's influence",
+        "world_changes": {"social_cohesion": -10, "political_stability": -5, "public_interest": 60},
+        "transitions": {
+          "social_warfare": {"condition": {"social_cohesion": {"<": 45}}},
+          "charity_competition": {"condition": {"economy_health": {">=": 70}}}
+        }
+      },
+      "elite_integration": {
+        "description": "New money successfully joins established social elite",
+        "world_changes": {"social_cohesion": 15, "economy_health": 10, "political_stability": 5},
+        "transitions": {}
+      },
+      "social_warfare": {
+        "description": "Wealthy families engage in petty social conflicts",
+        "world_changes": {"social_cohesion": -15, "public_interest": 80},
+        "transitions": {
+          "public_embarrassment": {"condition": {"public_interest": {">=": 85}}},
+          "exclusive_clubs": {"condition": {"social_cohesion": {"<": 35}}}
+        }
+      },
+      "charity_competition": {
+        "description": "Wealthy families compete through charitable giving",
+        "world_changes": {"social_cohesion": 5, "economy_health": 15, "public_interest": 70},
+        "transitions": {
+          "community_benefits": {"condition": {"economy_health": {">=": 75}}},
+          "hollow_gestures": {"condition": {"social_cohesion": {"<": 50}}}
+        }
+      },
+      "public_embarrassment": {
+        "description": "Elite conflicts become public spectacle",
+        "world_changes": {"social_cohesion": -20, "political_stability": -10, "public_interest": 90},
+        "transitions": {
+          "class_resentment": {"condition": {"social_cohesion": {"<": 30}}},
+          "media_circus": {"condition": {"public_interest": {">=": 95}}}
+        }
+      },
+      "exclusive_clubs": {
+        "description": "Old money creates exclusive social institutions",
+        "world_changes": {"social_cohesion": -20, "economy_health": 5, "conspiracy_evidence": 8},
+        "transitions": {
+          "social_stratification": {"condition": {"social_cohesion": {"<": 25}}},
+          "alternative_networks": {"condition": {"economy_health": {">=": 70}}}
+        }
+      },
+      "community_benefits": {
+        "description": "Charitable competition genuinely helps the community",
+        "world_changes": {"social_cohesion": 20, "economy_health": 10, "political_stability": 10},
+        "transitions": {}
+      },
+      "hollow_gestures": {
+        "description": "Charity becomes performative rather than meaningful",
+        "world_changes": {"social_cohesion": -10, "public_interest": 60},
+        "transitions": {
+          "public_cynicism": {"condition": {"public_interest": {">=": 75}}}
+        }
+      },
+      "class_resentment": {
+        "description": "Working class develops resentment toward wealthy elite",
+        "world_changes": {"social_cohesion": -25, "political_stability": -15, "economy_health": -10},
+        "transitions": {
+          "populist_movement": {"condition": {"social_cohesion": {"<": 20}}},
+          "wealth_backlash": {"condition": {"political_stability": {"<": 30}}}
+        }
+      },
+      "media_circus": {
+        "description": "Elite conflicts attract outside media attention",
+        "world_changes": {"public_interest": 95, "social_cohesion": -15, "economy_health": -5},
+        "transitions": {
+          "national_embarrassment": {"condition": {"social_cohesion": {"<": 25}}}
+        }
+      },
+      "social_stratification": {
+        "description": "Clear class divisions emerge in community",
+        "world_changes": {"social_cohesion": -30, "political_stability": -20},
+        "transitions": {
+          "gated_communities": {"condition": {"economy_health": {">=": 65}}}
+        }
+      },
+      "alternative_networks": {
+        "description": "New money creates parallel social institutions",
+        "world_changes": {"social_cohesion": -10, "economy_health": 10},
+        "transitions": {
+          "competing_elites": {"condition": {"economy_health": {">=": 75}}}
+        }
+      },
+      "public_cynicism": {
+        "description": "Citizens become cynical about wealthy philanthropy",
+        "world_changes": {"social_cohesion": -15, "political_stability": -10},
+        "transitions": {}
+      },
+      "populist_movement": {
+        "description": "Working class organizes against wealthy elite",
+        "world_changes": {"social_cohesion": -20, "political_stability": -25, "economy_health": -15},
+        "transitions": {
+          "class_warfare": {"condition": {"political_stability": {"<": 15}}}
+        }
+      },
+      "wealth_backlash": {
+        "description": "Political movement targets wealthy residents",
+        "world_changes": {"political_stability": -20, "economy_health": -20, "social_cohesion": -15},
+        "transitions": {
+          "elite_exodus": {"condition": {"economy_health": {"<": 35}}}
+        }
+      },
+      "national_embarrassment": {
+        "description": "Town becomes known for petty elite conflicts",
+        "world_changes": {"social_cohesion": -25, "economy_health": -15, "political_stability": -15},
+        "transitions": {}
+      },
+      "gated_communities": {
+        "description": "Wealthy retreat into exclusive residential areas",
+        "world_changes": {"social_cohesion": -35, "economy_health": 5},
+        "transitions": {}
+      },
+      "competing_elites": {
+        "description": "Two separate wealthy social circles emerge",
+        "world_changes": {"social_cohesion": -15, "economy_health": 15},
+        "transitions": {}
+      },
+      "class_warfare": {
+        "description": "Open conflict erupts between social classes",
+        "world_changes": {"social_cohesion": -40, "political_stability": -35, "economy_health": -25},
+        "transitions": {}
+      },
+      "elite_exodus": {
+        "description": "Wealthy families leave town due to hostility",
+        "world_changes": {"economy_health": -30, "social_cohesion": 10, "political_stability": 5},
+        "transitions": {}
+      }
+    }
+  }
+}

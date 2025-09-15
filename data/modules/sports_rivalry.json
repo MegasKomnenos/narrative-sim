@@ -1,0 +1,279 @@
+{
+  "id": "sports_rivalry",
+  "name": "High School Sports Championship",
+  "priority": 3,
+  "activation_conditions": {
+    "world_state": {
+      "social_cohesion": {">=": 60},
+      "turn_number": {">=": 3}
+    }
+  },
+  "character_recruitment": {
+    "coach": {"condition": {"role": "teacher", "ambition": {">=": 6}}},
+    "star_athlete": {"condition": {"role": "student", "charisma": {">=": 7}}},
+    "rival_supporter": {"condition": {"location": "residential", "ambition": {">=": 5}}},
+    "school_booster": {"condition": {"role": "business_owner", "charisma": {">=": 6}}}
+  },
+  "dependencies": {
+    "wait_for_completion": [],
+    "explicit_triggers": []
+  },
+  "narrative_graph": {
+    "start_node": "championship_run",
+    "nodes": {
+      "championship_run": {
+        "description": "Local high school team makes unexpected run toward championship",
+        "world_changes": {"social_cohesion": 3, "public_interest": 15},
+        "transitions": {
+          "booster_demands": {"condition": {"economy_health": {"<": 55}}},
+          "town_rallies": {"condition": {"social_cohesion": {">=": 70}}}
+        }
+      },
+      "booster_demands": {
+        "description": "Wealthy boosters demand expensive team upgrades and special treatment",
+        "world_changes": {"social_cohesion": -2, "political_stability": -3, "public_interest": 20},
+        "transitions": {
+          "class_tensions": {"condition": {"social_cohesion": {"<": 70}}},
+          "fundraising_success": {"condition": {"economy_health": {">=": 50}}}
+        }
+      },
+      "town_rallies": {
+        "description": "Community comes together to support the team with modest enthusiasm",
+        "world_changes": {"social_cohesion": 5, "economy_health": 2, "public_interest": 25},
+        "transitions": {
+          "championship_game": {"condition": {"public_interest": {">=": 40}}},
+          "academic_concerns": {"condition": {"political_stability": {"<": 60}}}
+        }
+      },
+      "class_tensions": {
+        "description": "Booster privileges create resentment among working-class families",
+        "world_changes": {"social_cohesion": -8, "political_stability": -5, "public_interest": 30, "conspiracy_evidence": 6},
+        "transitions": {
+          "parent_confrontation": {"condition": {"social_cohesion": {"<": 65}}},
+          "school_board_meeting": {"condition": {"political_stability": {"<": 55}}}
+        }
+      },
+      "academic_concerns": {
+        "description": "Teachers worry that sports focus is hurting academic standards",
+        "world_changes": {"political_stability": -4, "social_cohesion": -3, "public_interest": 35},
+        "transitions": {
+          "grade_controversy": {"condition": {"political_stability": {"<": 55}}},
+          "balanced_approach": {"condition": {"social_cohesion": {">=": 70}}}
+        }
+      },
+      "pressure_mounts": {
+        "description": "High expectations create pressure on young athletes",
+        "world_changes": {"social_cohesion": 5, "public_interest": 80},
+        "transitions": {
+          "scandal_emerges": {"condition": {"public_interest": {">=": 85}}},
+          "team_struggles": {"condition": {"social_cohesion": {"<": 55}}}
+        }
+      },
+      "championship_game": {
+        "description": "The big game arrives with the whole town watching",
+        "world_changes": {"public_interest": 90, "social_cohesion": 5},
+        "transitions": {
+          "glorious_victory": {"condition": {"social_cohesion": {">=": 75}}},
+          "heartbreaking_loss": {"condition": {"social_cohesion": {"<": 70}}}
+        }
+      },
+      "scandal_emerges": {
+        "description": "Allegations of recruiting violations or academic fraud surface",
+        "world_changes": {"social_cohesion": -15, "political_stability": -10, "public_interest": 95},
+        "transitions": {
+          "investigation_launched": {"condition": {"political_stability": {">=": 40}}},
+          "cover_up_attempt": {"condition": {"social_cohesion": {">=": 50}}}
+        }
+      },
+      "team_struggles": {
+        "description": "Team performance suffers under community pressure",
+        "world_changes": {"social_cohesion": -10, "public_interest": 60},
+        "transitions": {
+          "coaching_controversy": {"condition": {"social_cohesion": {"<": 45}}},
+          "rally_attempt": {"condition": {"public_interest": {">=": 70}}}
+        }
+      },
+      "glorious_victory": {
+        "description": "Team wins championship bringing joy to entire community",
+        "world_changes": {"social_cohesion": 25, "economy_health": 15, "political_stability": 10},
+        "transitions": {}
+      },
+      "heartbreaking_loss": {
+        "description": "Team loses championship game in devastating fashion",
+        "world_changes": {"social_cohesion": -10, "public_interest": 40},
+        "transitions": {
+          "community_support": {"condition": {"social_cohesion": {">=": 55}}},
+          "blame_and_recrimination": {"condition": {"social_cohesion": {"<": 50}}}
+        }
+      },
+      "investigation_launched": {
+        "description": "Official investigation into sports program violations",
+        "world_changes": {"political_stability": -15, "social_cohesion": -10, "town_budget": -10000},
+        "transitions": {
+          "violations_confirmed": {"condition": {"political_stability": {"<": 30}}},
+          "program_cleared": {"condition": {"social_cohesion": {">=": 50}}}
+        }
+      },
+      "cover_up_attempt": {
+        "description": "School and community try to hide sports program problems",
+        "world_changes": {"social_cohesion": -5, "political_stability": -10},
+        "transitions": {
+          "whistleblower_emerges": {"condition": {"public_interest": {">=": 90}}},
+          "successful_coverup": {"condition": {"social_cohesion": {">=": 60}}}
+        }
+      },
+      "coaching_controversy": {
+        "description": "Community debates whether to fire the coach",
+        "world_changes": {"social_cohesion": -15, "public_interest": 80},
+        "transitions": {
+          "coach_fired": {"condition": {"social_cohesion": {"<": 35}}},
+          "coach_supported": {"condition": {"public_interest": {"<": 70}}}
+        }
+      },
+      "rally_attempt": {
+        "description": "Community tries to rally behind struggling team",
+        "world_changes": {"social_cohesion": 10, "public_interest": 75},
+        "transitions": {
+          "miraculous_turnaround": {"condition": {"social_cohesion": {">=": 65}}}
+        }
+      },
+      "community_support": {
+        "description": "Town shows grace in defeat and supports young athletes",
+        "world_changes": {"social_cohesion": 15, "political_stability": 5},
+        "transitions": {}
+      },
+      "blame_and_recrimination": {
+        "description": "Loss triggers finger-pointing and community division",
+        "world_changes": {"social_cohesion": -20, "political_stability": -10},
+        "transitions": {}
+      },
+      "violations_confirmed": {
+        "description": "Investigation reveals serious violations in sports program",
+        "world_changes": {"social_cohesion": -25, "political_stability": -20, "economy_health": -10},
+        "transitions": {}
+      },
+      "program_cleared": {
+        "description": "Investigation finds no wrongdoing in sports program",
+        "world_changes": {"social_cohesion": 15, "political_stability": 10},
+        "transitions": {}
+      },
+      "whistleblower_emerges": {
+        "description": "Insider reveals truth about sports program violations",
+        "world_changes": {"public_interest": 95, "social_cohesion": -20, "political_stability": -25},
+        "transitions": {}
+      },
+      "successful_coverup": {
+        "description": "Community successfully hides sports program problems",
+        "world_changes": {"social_cohesion": 10, "political_stability": -5},
+        "transitions": {}
+      },
+      "coach_fired": {
+        "description": "Pressure forces school to dismiss the coach",
+        "world_changes": {"social_cohesion": -10, "political_stability": 5},
+        "transitions": {}
+      },
+      "coach_supported": {
+        "description": "Community rallies behind embattled coach",
+        "world_changes": {"social_cohesion": 10, "public_interest": 60},
+        "transitions": {}
+      },
+      "miraculous_turnaround": {
+        "description": "Team overcomes struggles with community support",
+        "world_changes": {"social_cohesion": 20, "public_interest": 85},
+        "transitions": {
+          "championship_game": {"condition": {"social_cohesion": {">=": 70}}}
+        }
+      },
+      "fundraising_success": {
+        "description": "Boosters successfully raise funds for team improvements",
+        "world_changes": {"social_cohesion": 5, "economy_health": 3, "public_interest": 30},
+        "transitions": {
+          "pressure_mounts": {"condition": {"public_interest": {">=": 50}}},
+          "championship_game": {"condition": {"social_cohesion": {">=": 70}}}
+        }
+      },
+      "parent_confrontation": {
+        "description": "Working-class parents confront wealthy boosters about unfair advantages",
+        "world_changes": {"social_cohesion": -12, "political_stability": -8, "public_interest": 40},
+        "transitions": {
+          "class_warfare": {"condition": {"social_cohesion": {"<": 50}}},
+          "mediation_attempt": {"condition": {"political_stability": {">=": 40}}}
+        }
+      },
+      "school_board_meeting": {
+        "description": "Heated school board meeting about sports program priorities",
+        "world_changes": {"political_stability": -10, "public_interest": 50},
+        "transitions": {
+          "policy_changes": {"condition": {"political_stability": {">=": 35}}},
+          "board_chaos": {"condition": {"social_cohesion": {"<": 55}}}
+        }
+      },
+      "grade_controversy": {
+        "description": "Questions arise about athletes receiving special academic treatment",
+        "world_changes": {"political_stability": -8, "social_cohesion": -5, "public_interest": 45},
+        "transitions": {
+          "academic_investigation": {"condition": {"political_stability": {"<": 40}}},
+          "grade_reforms": {"condition": {"social_cohesion": {">=": 60}}}
+        }
+      },
+      "balanced_approach": {
+        "description": "School finds balance between athletics and academics",
+        "world_changes": {"social_cohesion": 8, "political_stability": 5, "public_interest": 25},
+        "transitions": {
+          "championship_game": {"condition": {"social_cohesion": {">=": 75}}}
+        }
+      },
+      "class_warfare": {
+        "description": "Sports program becomes symbol of broader class divisions",
+        "world_changes": {"social_cohesion": -20, "political_stability": -15, "public_interest": 60},
+        "transitions": {}
+      },
+      "mediation_attempt": {
+        "description": "Community leaders try to mediate between different parent groups",
+        "world_changes": {"social_cohesion": 3, "political_stability": 2, "public_interest": 35},
+        "transitions": {
+          "compromise_reached": {"condition": {"social_cohesion": {">=": 55}}},
+          "mediation_fails": {"condition": {"social_cohesion": {"<": 45}}}
+        }
+      },
+      "policy_changes": {
+        "description": "School board implements new policies for sports programs",
+        "world_changes": {"political_stability": 5, "social_cohesion": 3, "public_interest": 30},
+        "transitions": {}
+      },
+      "board_chaos": {
+        "description": "School board meeting erupts in chaos and shouting",
+        "world_changes": {"political_stability": -15, "social_cohesion": -10, "public_interest": 70},
+        "transitions": {}
+      },
+      "academic_investigation": {
+        "description": "Formal investigation into academic standards for athletes",
+        "world_changes": {"political_stability": -12, "public_interest": 55, "town_budget": -5000},
+        "transitions": {
+          "violations_confirmed": {"condition": {"political_stability": {"<": 25}}},
+          "standards_upheld": {"condition": {"social_cohesion": {">=": 50}}}
+        }
+      },
+      "grade_reforms": {
+        "description": "School implements stricter academic standards for all students",
+        "world_changes": {"social_cohesion": 5, "political_stability": 8, "public_interest": 20},
+        "transitions": {}
+      },
+      "compromise_reached": {
+        "description": "Parents reach agreement on fair sports program policies",
+        "world_changes": {"social_cohesion": 10, "political_stability": 8, "public_interest": 25},
+        "transitions": {}
+      },
+      "mediation_fails": {
+        "description": "Mediation breaks down, divisions remain",
+        "world_changes": {"social_cohesion": -8, "political_stability": -5, "public_interest": 40},
+        "transitions": {}
+      },
+      "standards_upheld": {
+        "description": "Investigation finds academic standards are being maintained",
+        "world_changes": {"social_cohesion": 8, "political_stability": 10, "public_interest": 30},
+        "transitions": {}
+      }
+    }
+  }
+}

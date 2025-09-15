@@ -1,0 +1,187 @@
+{
+  "id": "housing_shortage",
+  "name": "Affordable Housing Crisis",
+  "priority": 6,
+  "activation_conditions": {
+    "world_state": {
+      "economy_health": {">=": 60},
+      "social_cohesion": {"<": 50}
+    }
+  },
+  "character_recruitment": {
+    "realtor": {"condition": {"role": "realtor", "ambition": {">=": 6}}},
+    "struggling_family": {"condition": {"location": "low_income", "integrity": {">=": 6}}},
+    "developer": {"condition": {"role": "business_owner", "cunning": {">=": 7}}},
+    "housing_advocate": {"condition": {"charisma": {">=": 8}, "integrity": {">=": 8}}}
+  },
+  "dependencies": {
+    "wait_for_completion": [],
+    "explicit_triggers": []
+  },
+  "narrative_graph": {
+    "start_node": "rent_increases",
+    "nodes": {
+      "rent_increases": {
+        "description": "Rising property values lead to unaffordable rent increases",
+        "world_changes": {"social_cohesion": -10, "economy_health": 5, "public_interest": 40},
+        "transitions": {
+          "tenant_organizing": {"condition": {"social_cohesion": {">=": 40}}},
+          "displacement_begins": {"condition": {"social_cohesion": {"<": 35}}}
+        }
+      },
+      "tenant_organizing": {
+        "description": "Renters organize to demand rent control and tenant protections",
+        "world_changes": {"social_cohesion": 10, "political_stability": -5, "public_interest": 60},
+        "transitions": {
+          "rent_control_debate": {"condition": {"public_interest": {">=": 70}}},
+          "landlord_pushback": {"condition": {"economy_health": {">=": 65}}}
+        }
+      },
+      "displacement_begins": {
+        "description": "Low-income families forced to leave due to rising costs",
+        "world_changes": {"social_cohesion": -15, "economy_health": -5, "political_stability": -10},
+        "transitions": {
+          "community_crisis": {"condition": {"social_cohesion": {"<": 25}}},
+          "emergency_assistance": {"condition": {"political_stability": {">=": 35}}}
+        }
+      },
+      "rent_control_debate": {
+        "description": "City council debates implementing rent control measures",
+        "world_changes": {"political_stability": -10, "public_interest": 80},
+        "transitions": {
+          "rent_control_passed": {"condition": {"social_cohesion": {">=": 55}}},
+          "developer_threats": {"condition": {"economy_health": {">=": 70}}}
+        }
+      },
+      "landlord_pushback": {
+        "description": "Property owners organize against tenant demands",
+        "world_changes": {"social_cohesion": -10, "political_stability": -10, "economy_health": 5, "conspiracy_evidence": 4},
+        "transitions": {
+          "housing_conflict": {"condition": {"social_cohesion": {"<": 30}}},
+          "mediation_attempt": {"condition": {"political_stability": {">=": 40}}}
+        }
+      },
+      "community_crisis": {
+        "description": "Mass displacement creates humanitarian crisis",
+        "world_changes": {"social_cohesion": -25, "political_stability": -20, "economy_health": -15},
+        "transitions": {
+          "state_intervention": {"condition": {"political_stability": {"<": 20}}}
+        }
+      },
+      "emergency_assistance": {
+        "description": "City provides emergency housing assistance programs",
+        "world_changes": {"town_budget": -20000, "social_cohesion": 10, "political_stability": 5},
+        "transitions": {
+          "temporary_relief": {"condition": {"town_budget": {">=": 30000}}}
+        }
+      },
+      "rent_control_passed": {
+        "description": "City implements rent stabilization ordinance",
+        "world_changes": {"social_cohesion": 15, "economy_health": -10, "political_stability": -5},
+        "transitions": {
+          "developer_exodus": {"condition": {"economy_health": {"<": 50}}},
+          "market_stabilization": {"condition": {"social_cohesion": {">=": 65}}}
+        }
+      },
+      "developer_threats": {
+        "description": "Developers threaten to halt construction if rent control passes",
+        "world_changes": {"economy_health": -15, "political_stability": -15, "public_interest": 90},
+        "transitions": {
+          "political_cave": {"condition": {"economy_health": {"<": 45}}},
+          "public_defiance": {"condition": {"social_cohesion": {">=": 60}}}
+        }
+      },
+      "housing_conflict": {
+        "description": "Tensions escalate between tenants and landlords",
+        "world_changes": {"social_cohesion": -20, "political_stability": -15},
+        "transitions": {
+          "rent_strikes": {"condition": {"social_cohesion": {"<": 25}}},
+          "legal_battles": {"condition": {"political_stability": {">=": 25}}}
+        }
+      },
+      "mediation_attempt": {
+        "description": "City attempts to mediate between tenants and landlords",
+        "world_changes": {"political_stability": 5, "social_cohesion": 5},
+        "transitions": {
+          "compromise_solution": {"condition": {"social_cohesion": {">=": 45}}},
+          "mediation_fails": {"condition": {"economy_health": {">=": 70}}}
+        }
+      },
+      "state_intervention": {
+        "description": "State government intervenes in housing crisis",
+        "world_changes": {"political_stability": 15, "social_cohesion": 5, "economy_health": -10},
+        "transitions": {}
+      },
+      "temporary_relief": {
+        "description": "Emergency programs provide short-term housing stability",
+        "world_changes": {"social_cohesion": 15, "political_stability": 10},
+        "transitions": {
+          "long_term_planning": {"condition": {"political_stability": {">=": 50}}}
+        }
+      },
+      "developer_exodus": {
+        "description": "Rent control drives away new development investment",
+        "world_changes": {"economy_health": -20, "social_cohesion": 10},
+        "transitions": {}
+      },
+      "market_stabilization": {
+        "description": "Rent control successfully stabilizes housing market",
+        "world_changes": {"social_cohesion": 20, "political_stability": 10},
+        "transitions": {}
+      },
+      "political_cave": {
+        "description": "Economic pressure forces politicians to abandon rent control",
+        "world_changes": {"economy_health": 10, "social_cohesion": -20, "mayor_approval": -25},
+        "transitions": {}
+      },
+      "public_defiance": {
+        "description": "Community stands firm against developer pressure",
+        "world_changes": {"social_cohesion": 20, "economy_health": -15, "political_stability": 5},
+        "transitions": {
+          "rent_control_passed": {"condition": {"social_cohesion": {">=": 70}}}
+        }
+      },
+      "rent_strikes": {
+        "description": "Tenants organize coordinated rent strikes",
+        "world_changes": {"social_cohesion": -15, "economy_health": -10, "political_stability": -20},
+        "transitions": {
+          "eviction_wave": {"condition": {"political_stability": {"<": 20}}}
+        }
+      },
+      "legal_battles": {
+        "description": "Housing disputes flood the court system",
+        "world_changes": {"political_stability": -10, "town_budget": -15000},
+        "transitions": {
+          "court_backlog": {"condition": {"town_budget": {"<": 40000}}}
+        }
+      },
+      "compromise_solution": {
+        "description": "Negotiated agreement balances tenant and landlord interests",
+        "world_changes": {"social_cohesion": 15, "political_stability": 15, "economy_health": 5},
+        "transitions": {}
+      },
+      "mediation_fails": {
+        "description": "Mediation breaks down due to irreconcilable differences",
+        "world_changes": {"social_cohesion": -10, "political_stability": -10},
+        "transitions": {
+          "housing_conflict": {"condition": {"social_cohesion": {"<": 35}}}
+        }
+      },
+      "long_term_planning": {
+        "description": "City develops comprehensive affordable housing strategy",
+        "world_changes": {"social_cohesion": 20, "political_stability": 15, "town_budget": -25000},
+        "transitions": {}
+      },
+      "eviction_wave": {
+        "description": "Mass evictions create homelessness crisis",
+        "world_changes": {"social_cohesion": -30, "political_stability": -25, "economy_health": -20},
+        "transitions": {}
+      },
+      "court_backlog": {
+        "description": "Overwhelmed courts delay resolution of housing disputes",
+        "world_changes": {"social_cohesion": -15, "political_stability": -15},
+        "transitions": {}
+      }
+    }
+  }
+}

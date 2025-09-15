@@ -1,0 +1,167 @@
+{
+  "id": "infrastructure_failure",
+  "name": "Infrastructure Crisis",
+  "priority": 8,
+  "activation_conditions": {
+    "world_state": {
+      "town_budget": {"<": 60000},
+      "turn_number": {">=": 6}
+    }
+  },
+  "character_recruitment": {
+    "city_engineer": {"condition": {"role": "planner", "integrity": {">=": 7}}},
+    "contractor": {"condition": {"role": "contractor", "ambition": {">=": 6}}},
+    "affected_residents": {"condition": {"location": "residential", "count": 4}},
+    "budget_official": {"condition": {"role": "treasurer", "cunning": {">=": 5}}}
+  },
+  "dependencies": {
+    "wait_for_completion": [],
+    "explicit_triggers": []
+  },
+  "narrative_graph": {
+    "start_node": "system_failure",
+    "nodes": {
+      "system_failure": {
+        "description": "Critical infrastructure system fails due to deferred maintenance",
+        "world_changes": {"economy_health": -15, "social_cohesion": -10, "public_interest": 60},
+        "transitions": {
+          "emergency_repairs": {"condition": {"town_budget": {">=": 40000}}},
+          "temporary_measures": {"condition": {"town_budget": {"<": 40000}}}
+        }
+      },
+      "emergency_repairs": {
+        "description": "City authorizes expensive emergency repair work",
+        "world_changes": {"town_budget": -30000, "social_cohesion": 5, "political_stability": 5},
+        "transitions": {
+          "contractor_disputes": {"condition": {"town_budget": {"<": 30000}}},
+          "repairs_completed": {"condition": {"social_cohesion": {">=": 50}}}
+        }
+      },
+      "temporary_measures": {
+        "description": "City implements cheap temporary fixes to buy time",
+        "world_changes": {"town_budget": -5000, "social_cohesion": -5, "economy_health": -5},
+        "transitions": {
+          "system_deteriorates": {"condition": {"turn_number": {">=": 8}}},
+          "public_pressure": {"condition": {"public_interest": {">=": 70}}}
+        }
+      },
+      "contractor_disputes": {
+        "description": "Payment disputes with contractors delay critical repairs",
+        "world_changes": {"economy_health": -10, "political_stability": -10, "social_cohesion": -10, "conspiracy_evidence": 5},
+        "transitions": {
+          "legal_battles": {"condition": {"political_stability": {"<": 30}}},
+          "settlement_reached": {"condition": {"town_budget": {">=": 25000}}}
+        }
+      },
+      "repairs_completed": {
+        "description": "Infrastructure repairs successfully restore service",
+        "world_changes": {"economy_health": 15, "social_cohesion": 15, "political_stability": 10},
+        "transitions": {}
+      },
+      "system_deteriorates": {
+        "description": "Temporary fixes fail and infrastructure crisis worsens",
+        "world_changes": {"economy_health": -20, "social_cohesion": -15, "public_interest": 80},
+        "transitions": {
+          "service_collapse": {"condition": {"economy_health": {"<": 20}}},
+          "crisis_funding": {"condition": {"public_interest": {">=": 90}}}
+        }
+      },
+      "public_pressure": {
+        "description": "Citizens demand permanent solutions to infrastructure problems",
+        "world_changes": {"political_stability": -10, "public_interest": 80, "mayor_approval": -15},
+        "transitions": {
+          "bond_measure": {"condition": {"political_stability": {">=": 35}}},
+          "tax_increase": {"condition": {"mayor_approval": {">=": 30}}}
+        }
+      },
+      "legal_battles": {
+        "description": "Contractor lawsuits tie up funds and delay repairs",
+        "world_changes": {"town_budget": -15000, "political_stability": -15, "economy_health": -10},
+        "transitions": {
+          "prolonged_crisis": {"condition": {"town_budget": {"<": 20000}}}
+        }
+      },
+      "settlement_reached": {
+        "description": "Compromise agreement allows repairs to proceed",
+        "world_changes": {"town_budget": -10000, "political_stability": 5, "social_cohesion": 5},
+        "transitions": {
+          "repairs_completed": {"condition": {"town_budget": {">=": 20000}}}
+        }
+      },
+      "service_collapse": {
+        "description": "Infrastructure system completely fails affecting entire town",
+        "world_changes": {"economy_health": -30, "social_cohesion": -25, "political_stability": -20},
+        "transitions": {
+          "state_intervention": {"condition": {"political_stability": {"<": 15}}}
+        }
+      },
+      "crisis_funding": {
+        "description": "Public outcry forces emergency allocation of funds",
+        "world_changes": {"town_budget": -40000, "political_stability": -5, "social_cohesion": 10},
+        "transitions": {
+          "emergency_repairs": {"condition": {"town_budget": {">=": 20000}}}
+        }
+      },
+      "bond_measure": {
+        "description": "City proposes bond measure to fund infrastructure improvements",
+        "world_changes": {"public_interest": 70, "political_stability": 5},
+        "transitions": {
+          "bond_passes": {"condition": {"social_cohesion": {">=": 60}}},
+          "bond_fails": {"condition": {"social_cohesion": {"<": 45}}}
+        }
+      },
+      "tax_increase": {
+        "description": "City council votes to raise taxes for infrastructure funding",
+        "world_changes": {"town_budget": 25000, "social_cohesion": -15, "mayor_approval": -20},
+        "transitions": {
+          "taxpayer_revolt": {"condition": {"mayor_approval": {"<": 20}}},
+          "grudging_acceptance": {"condition": {"social_cohesion": {">=": 45}}}
+        }
+      },
+      "prolonged_crisis": {
+        "description": "Legal disputes prevent resolution of infrastructure crisis",
+        "world_changes": {"economy_health": -25, "social_cohesion": -20, "political_stability": -25},
+        "transitions": {}
+      },
+      "state_intervention": {
+        "description": "State government steps in to address infrastructure emergency",
+        "world_changes": {"political_stability": 10, "social_cohesion": -10, "economy_health": 10},
+        "transitions": {}
+      },
+      "bond_passes": {
+        "description": "Voters approve bond measure for infrastructure investment",
+        "world_changes": {"town_budget": 50000, "social_cohesion": 15, "political_stability": 15},
+        "transitions": {}
+      },
+      "bond_fails": {
+        "description": "Bond measure rejected by voters concerned about debt",
+        "world_changes": {"political_stability": -15, "mayor_approval": -15, "social_cohesion": -10},
+        "transitions": {
+          "austerity_measures": {"condition": {"town_budget": {"<": 30000}}}
+        }
+      },
+      "taxpayer_revolt": {
+        "description": "Tax increase triggers organized opposition to city leadership",
+        "world_changes": {"political_stability": -25, "mayor_approval": -30, "social_cohesion": -15},
+        "transitions": {}
+      },
+      "grudging_acceptance": {
+        "description": "Citizens reluctantly accept tax increase as necessary",
+        "world_changes": {"social_cohesion": 5, "political_stability": 5},
+        "transitions": {
+          "infrastructure_investment": {"condition": {"town_budget": {">=": 40000}}}
+        }
+      },
+      "austerity_measures": {
+        "description": "City implements severe budget cuts to address infrastructure needs",
+        "world_changes": {"town_budget": 15000, "social_cohesion": -20, "economy_health": -15},
+        "transitions": {}
+      },
+      "infrastructure_investment": {
+        "description": "Sustained investment begins to improve infrastructure systems",
+        "world_changes": {"economy_health": 20, "social_cohesion": 10, "political_stability": 10},
+        "transitions": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "id": "medical_emergency",
+  "name": "Public Health Crisis",
+  "priority": 10,
+  "activation_conditions": {
+    "world_state": {
+      "social_cohesion": {"<": 45},
+      "economy_health": {"<": 35},
+      "turn_number": {">=": 8}
+    }
+  },
+  "character_recruitment": {
+    "lead_doctor": {"name": "Dr. Michael Torres"},
+    "nurse_leader": {"condition": {"role": "nurse", "charisma": {">=": 7}}},
+    "health_official": {"condition": {"role": "mayor", "integrity": {">=": 6}}},
+    "concerned_citizens": {"condition": {"location": "residential", "count": 4}}
+  },
+  "dependencies": {
+    "wait_for_completion": [],
+    "explicit_triggers": []
+  },
+  "narrative_graph": {
+    "start_node": "outbreak_detected",
+    "nodes": {
+      "outbreak_detected": {
+        "description": "A contagious illness spreads through the community",
+        "world_changes": {"social_cohesion": -10, "public_interest": 50},
+        "transitions": {
+          "quarantine_measures": {"condition": {"public_interest": {">=": 60}}},
+          "denial_and_delay": {"condition": {"political_stability": {">=": 50}}}
+        }
+      },
+      "quarantine_measures": {
+        "description": "Health officials implement strict quarantine protocols",
+        "world_changes": {"economy_health": -15, "social_cohesion": -5, "political_stability": 10},
+        "transitions": {
+          "community_compliance": {"condition": {"social_cohesion": {">=": 50}}},
+          "resistance_movement": {"condition": {"social_cohesion": {"<": 40}}}
+        }
+      },
+      "denial_and_delay": {
+        "description": "Officials downplay the severity to avoid economic panic",
+        "world_changes": {"economy_health": 5, "social_cohesion": -15, "public_interest": 70},
+        "transitions": {
+          "crisis_escalates": {"condition": {"public_interest": {">=": 80}}},
+          "cover_up_exposed": {"condition": {"social_cohesion": {"<": 30}}}
+        }
+      },
+      "community_compliance": {
+        "description": "Citizens cooperate with health measures despite hardships",
+        "world_changes": {"social_cohesion": 15, "economy_health": -5},
+        "transitions": {
+          "successful_containment": {"condition": {"social_cohesion": {">=": 70}}}
+        }
+      },
+      "resistance_movement": {
+        "description": "Some citizens resist quarantine measures as government overreach",
+        "world_changes": {"social_cohesion": -20, "political_stability": -15},
+        "transitions": {
+          "enforcement_crackdown": {"condition": {"political_stability": {">=": 30}}},
+          "civil_unrest": {"condition": {"social_cohesion": {"<": 25}}}
+        }
+      },
+      "crisis_escalates": {
+        "description": "The delayed response allows the outbreak to spread rapidly",
+        "world_changes": {"social_cohesion": -25, "economy_health": -20, "political_stability": -20},
+        "transitions": {
+          "emergency_measures": {"condition": {"political_stability": {">=": 20}}},
+          "system_breakdown": {"condition": {"social_cohesion": {"<": 20}}}
+        }
+      },
+      "cover_up_exposed": {
+        "description": "Media reveals officials knew about the outbreak but hid it",
+        "world_changes": {"political_stability": -30, "mayor_approval": -25, "public_interest": 90},
+        "transitions": {
+          "leadership_crisis": {"condition": {"mayor_approval": {"<": 20}}}
+        }
+      },
+      "successful_containment": {
+        "description": "Community cooperation leads to effective disease control",
+        "world_changes": {"social_cohesion": 20, "political_stability": 15, "economy_health": 10},
+        "transitions": {}
+      },
+      "enforcement_crackdown": {
+        "description": "Authorities use force to enforce health measures",
+        "world_changes": {"political_stability": 5, "social_cohesion": -15},
+        "transitions": {
+          "authoritarian_drift": {"condition": {"social_cohesion": {"<": 30}}}
+        }
+      },
+      "civil_unrest": {
+        "description": "Protests and conflicts erupt over health restrictions",
+        "world_changes": {"social_cohesion": -30, "political_stability": -25, "economy_health": -15},
+        "transitions": {
+          "martial_law": {"condition": {"political_stability": {"<": 15}}}
+        }
+      },
+      "emergency_measures": {
+        "description": "Desperate officials implement extreme emergency protocols",
+        "world_changes": {"political_stability": -10, "economy_health": -25, "social_cohesion": 5},
+        "transitions": {
+          "gradual_recovery": {"condition": {"social_cohesion": {">=": 40}}}
+        }
+      },
+      "system_breakdown": {
+        "description": "Healthcare and government systems collapse under pressure",
+        "world_changes": {"social_cohesion": -40, "political_stability": -35, "economy_health": -30},
+        "transitions": {}
+      },
+      "leadership_crisis": {
+        "description": "Public demands resignation of officials who covered up outbreak",
+        "world_changes": {"political_stability": -20, "social_cohesion": 10},
+        "transitions": {
+          "new_leadership": {"condition": {"social_cohesion": {">=": 50}}}
+        }
+      },
+      "authoritarian_drift": {
+        "description": "Emergency powers become normalized beyond the health crisis",
+        "world_changes": {"political_stability": 10, "social_cohesion": -25},
+        "transitions": {}
+      },
+      "martial_law": {
+        "description": "Military control is imposed to maintain order",
+        "world_changes": {"political_stability": -30, "social_cohesion": -35, "economy_health": -20},
+        "transitions": {}
+      },
+      "gradual_recovery": {
+        "description": "Community slowly rebuilds trust and health systems",
+        "world_changes": {"social_cohesion": 15, "political_stability": 10, "economy_health": 5},
+        "transitions": {}
+      },
+      "new_leadership": {
+        "description": "Reform-minded leaders take charge of recovery efforts",
+        "world_changes": {"political_stability": 20, "social_cohesion": 15, "mayor_approval": 30},
+        "transitions": {}
+      }
+    }
+  }
+}

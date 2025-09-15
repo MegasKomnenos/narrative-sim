@@ -1,0 +1,6 @@
+# Built-in modules - no installation needed
+# tkinter (built-in)
+# sqlite3 (built-in)
+# json (built-in)
+# dataclasses (built-in)
+# typing (built-in)

@@ -1,0 +1,112 @@
+{
+  "id": "crime_wave",
+  "name": "Rising Crime Concerns",
+  "priority": 7,
+  "activation_conditions": {
+    "world_state": {
+      "social_cohesion": {"<": 40},
+      "economy_health": {"<": 30},
+      "turn_number": {">=": 10}
+    }
+  },
+  "character_recruitment": {
+    "police_chief": {"name": "David Park"},
+    "concerned_citizen": {"condition": {"location": "residential", "integrity": {">=": 7}}},
+    "business_victim": {"condition": {"role": "business_owner", "location": "main_street"}},
+    "community_organizer": {"condition": {"charisma": {">=": 8}, "social_cohesion": {">=": 40}}}
+  },
+  "dependencies": {
+    "wait_for_completion": [],
+    "explicit_triggers": []
+  },
+  "narrative_graph": {
+    "start_node": "incidents_increase",
+    "nodes": {
+      "incidents_increase": {
+        "description": "Reports of petty crime and vandalism spike across town",
+        "world_changes": {"social_cohesion": -10, "economy_health": -5, "public_interest": 50},
+        "transitions": {
+          "police_response": {"condition": {"political_stability": {">=": 40}}},
+          "vigilante_groups": {"condition": {"social_cohesion": {"<": 35}}}
+        }
+      },
+      "police_response": {
+        "description": "Police increase patrols and community engagement",
+        "world_changes": {"social_cohesion": 5, "political_stability": 5, "town_budget": -10000},
+        "transitions": {
+          "crime_reduction": {"condition": {"social_cohesion": {">=": 50}}},
+          "insufficient_resources": {"condition": {"town_budget": {"<": 60000}}}
+        }
+      },
+      "vigilante_groups": {
+        "description": "Citizens form neighborhood watch groups that become aggressive",
+        "world_changes": {"social_cohesion": -15, "political_stability": -10},
+        "transitions": {
+          "vigilante_violence": {"condition": {"social_cohesion": {"<": 25}}},
+          "police_intervention": {"condition": {"political_stability": {">=": 30}}}
+        }
+      },
+      "crime_reduction": {
+        "description": "Enhanced police presence successfully reduces crime",
+        "world_changes": {"social_cohesion": 15, "economy_health": 10, "political_stability": 10},
+        "transitions": {}
+      },
+      "insufficient_resources": {
+        "description": "Police lack resources to effectively address crime wave",
+        "world_changes": {"social_cohesion": -10, "political_stability": -10, "public_interest": 70},
+        "transitions": {
+          "community_action": {"condition": {"public_interest": {">=": 80}}},
+          "crime_escalates": {"condition": {"social_cohesion": {"<": 30}}}
+        }
+      },
+      "vigilante_violence": {
+        "description": "Vigilante groups attack suspected criminals",
+        "world_changes": {"social_cohesion": -25, "political_stability": -20},
+        "transitions": {
+          "martial_response": {"condition": {"political_stability": {"<": 20}}}
+        }
+      },
+      "police_intervention": {
+        "description": "Police crack down on both crime and vigilante activity",
+        "world_changes": {"social_cohesion": 5, "political_stability": 10},
+        "transitions": {
+          "order_restored": {"condition": {"political_stability": {">=": 50}}}
+        }
+      },
+      "community_action": {
+        "description": "Citizens organize legitimate community safety programs",
+        "world_changes": {"social_cohesion": 20, "political_stability": 5},
+        "transitions": {
+          "grassroots_success": {"condition": {"social_cohesion": {">=": 65}}}
+        }
+      },
+      "crime_escalates": {
+        "description": "Petty crime evolves into more serious offenses",
+        "world_changes": {"social_cohesion": -20, "economy_health": -15, "political_stability": -15},
+        "transitions": {
+          "business_exodus": {"condition": {"economy_health": {"<": 20}}}
+        }
+      },
+      "martial_response": {
+        "description": "Authorities impose strict law and order measures",
+        "world_changes": {"political_stability": 15, "social_cohesion": -20},
+        "transitions": {}
+      },
+      "order_restored": {
+        "description": "Balance restored between security and civil liberties",
+        "world_changes": {"social_cohesion": 15, "political_stability": 15},
+        "transitions": {}
+      },
+      "grassroots_success": {
+        "description": "Community-led safety initiatives prove highly effective",
+        "world_changes": {"social_cohesion": 25, "economy_health": 15, "political_stability": 10},
+        "transitions": {}
+      },
+      "business_exodus": {
+        "description": "Businesses close or relocate due to crime concerns",
+        "world_changes": {"economy_health": -25, "social_cohesion": -15, "town_budget": -20000},
+        "transitions": {}
+      }
+    }
+  }
+}

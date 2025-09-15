@@ -1,0 +1,72 @@
+{
+  "id": "high_school_reunion",
+  "name": "High School Reunion Drama",
+  "priority": 3,
+  "activation_conditions": {
+    "world_state": {
+      "social_cohesion": {">=": 60},
+      "turn_number": {">=": 4}
+    }
+  },
+  "character_recruitment": {
+    "organizer": {"condition": {"role": "teacher", "charisma": {">=": 6}}},
+    "old_flames": {"condition": {"location": "residential", "count": 2}},
+    "successful_graduate": {"condition": {"role": "business_owner", "charisma": {">=": 7}}}
+  },
+  "dependencies": {
+    "wait_for_completion": [],
+    "explicit_triggers": []
+  },
+  "narrative_graph": {
+    "start_node": "reunion_planning",
+    "nodes": {
+      "reunion_planning": {
+        "description": "The 20-year high school reunion is being organized",
+        "world_changes": {"social_cohesion": 5, "public_interest": 30},
+        "transitions": {
+          "old_secrets_surface": {"condition": {"public_interest": {">=": 40}}},
+          "peaceful_gathering": {"condition": {"social_cohesion": {">=": 75}}}
+        }
+      },
+      "old_secrets_surface": {
+        "description": "Long-buried high school secrets and rivalries resurface",
+        "world_changes": {"social_cohesion": -10, "public_interest": 60},
+        "transitions": {
+          "public_confrontation": {"condition": {"social_cohesion": {"<": 60}}},
+          "private_reconciliation": {"condition": {"social_cohesion": {">=": 60}}}
+        }
+      },
+      "peaceful_gathering": {
+        "description": "The reunion brings the community together in celebration",
+        "world_changes": {"social_cohesion": 15, "public_interest": 20},
+        "transitions": {
+          "community_bonding": {"condition": {"social_cohesion": {">=": 85}}}
+        }
+      },
+      "public_confrontation": {
+        "description": "Old grudges explode into public drama at the reunion",
+        "world_changes": {"social_cohesion": -15, "political_stability": -5},
+        "transitions": {
+          "town_divided": {"condition": {"social_cohesion": {"<": 40}}}
+        }
+      },
+      "private_reconciliation": {
+        "description": "Former classmates work through their differences privately",
+        "world_changes": {"social_cohesion": 10},
+        "transitions": {
+          "community_bonding": {"condition": {"social_cohesion": {">=": 80}}}
+        }
+      },
+      "community_bonding": {
+        "description": "The reunion strengthens bonds throughout the entire community",
+        "world_changes": {"social_cohesion": 20, "political_stability": 10},
+        "transitions": {}
+      },
+      "town_divided": {
+        "description": "The reunion drama splits the town into opposing factions",
+        "world_changes": {"social_cohesion": -20, "political_stability": -15},
+        "transitions": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "id": "school_crisis",
+  "name": "Education System Crisis",
+  "priority": 8,
+  "activation_conditions": {
+    "world_state": {
+      "town_budget": {"<": 60000},
+      "social_cohesion": {"<": 50},
+      "turn_number": {">=": 8}
+    }
+  },
+  "character_recruitment": {
+    "principal": {"name": "Principal Lisa Rodriguez"},
+    "concerned_teacher": {"condition": {"role": "teacher", "integrity": {">=": 8}}},
+    "parent_activist": {"condition": {"location": "residential", "charisma": {">=": 7}}},
+    "budget_hawk": {"condition": {"role": "treasurer", "cunning": {">=": 6}}}
+  },
+  "dependencies": {
+    "wait_for_completion": [],
+    "explicit_triggers": []
+  },
+  "narrative_graph": {
+    "start_node": "budget_cuts_announced",
+    "nodes": {
+      "budget_cuts_announced": {
+        "description": "School district announces major budget cuts affecting programs and staff",
+        "world_changes": {"social_cohesion": -15, "public_interest": 60},
+        "transitions": {
+          "parent_uprising": {"condition": {"public_interest": {">=": 70}}},
+          "teacher_strike_threat": {"condition": {"social_cohesion": {"<": 40}}}
+        }
+      },
+      "parent_uprising": {
+        "description": "Parents organize protests and demand school board meetings",
+        "world_changes": {"social_cohesion": 10, "political_stability": -10, "public_interest": 80},
+        "transitions": {
+          "emergency_funding": {"condition": {"political_stability": {">=": 40}}},
+          "fundraising_campaign": {"condition": {"social_cohesion": {">=": 60}}}
+        }
+      },
+      "teacher_strike_threat": {
+        "description": "Teachers threaten to strike over layoffs and working conditions",
+        "world_changes": {"social_cohesion": -10, "political_stability": -15, "public_interest": 70},
+        "transitions": {
+          "strike_begins": {"condition": {"political_stability": {"<": 30}}},
+          "negotiation_process": {"condition": {"social_cohesion": {">=": 45}}}
+        }
+      },
+      "emergency_funding": {
+        "description": "City council allocates emergency funds to prevent worst cuts",
+        "world_changes": {"town_budget": -25000, "social_cohesion": 15, "political_stability": 5},
+        "transitions": {
+          "temporary_relief": {"condition": {"town_budget": {">=": 50000}}}
+        }
+      },
+      "fundraising_campaign": {
+        "description": "Community launches grassroots fundraising for schools",
+        "world_changes": {"social_cohesion": 20, "economy_health": 5},
+        "transitions": {
+          "community_success": {"condition": {"social_cohesion": {">=": 75}}}
+        }
+      },
+      "strike_begins": {
+        "description": "Teachers walk out, leaving students without classes",
+        "world_changes": {"social_cohesion": -25, "political_stability": -20, "economy_health": -10},
+        "transitions": {
+          "community_backlash": {"condition": {"social_cohesion": {"<": 30}}},
+          "solidarity_movement": {"condition": {"social_cohesion": {">=": 40}}}
+        }
+      },
+      "negotiation_process": {
+        "description": "Teachers and administration enter formal negotiations",
+        "world_changes": {"political_stability": 5, "public_interest": 50},
+        "transitions": {
+          "compromise_reached": {"condition": {"social_cohesion": {">=": 55}}},
+          "talks_break_down": {"condition": {"town_budget": {"<": 60000}}}
+        }
+      },
+      "temporary_relief": {
+        "description": "Emergency funding provides short-term stability",
+        "world_changes": {"social_cohesion": 10, "political_stability": 10},
+        "transitions": {
+          "long_term_planning": {"condition": {"political_stability": {">=": 50}}}
+        }
+      },
+      "community_success": {
+        "description": "Fundraising campaign exceeds goals and saves programs",
+        "world_changes": {"social_cohesion": 25, "economy_health": 10, "political_stability": 15},
+        "transitions": {}
+      },
+      "community_backlash": {
+        "description": "Parents and community turn against striking teachers",
+        "world_changes": {"social_cohesion": -20, "political_stability": 10},
+        "transitions": {
+          "teachers_capitulate": {"condition": {"social_cohesion": {"<": 25}}}
+        }
+      },
+      "solidarity_movement": {
+        "description": "Community rallies behind teachers and their demands",
+        "world_changes": {"social_cohesion": 15, "political_stability": -10},
+        "transitions": {
+          "political_pressure": {"condition": {"social_cohesion": {">=": 60}}}
+        }
+      },
+      "compromise_reached": {
+        "description": "Teachers and administration find middle ground solution",
+        "world_changes": {"social_cohesion": 15, "political_stability": 10, "town_budget": -15000},
+        "transitions": {}
+      },
+      "talks_break_down": {
+        "description": "Negotiations fail due to budget constraints",
+        "world_changes": {"social_cohesion": -15, "political_stability": -15},
+        "transitions": {
+          "strike_begins": {"condition": {"social_cohesion": {"<": 35}}}
+        }
+      },
+      "long_term_planning": {
+        "description": "Community develops sustainable funding strategy for schools",
+        "world_changes": {"social_cohesion": 20, "political_stability": 15},
+        "transitions": {}
+      },
+      "teachers_capitulate": {
+        "description": "Teachers return to work accepting budget cuts",
+        "world_changes": {"social_cohesion": -15, "political_stability": 15},
+        "transitions": {}
+      },
+      "political_pressure": {
+        "description": "Community pressure forces political action on school funding",
+        "world_changes": {"political_stability": -5, "mayor_approval": -15},
+        "transitions": {
+          "emergency_funding": {"condition": {"mayor_approval": {">=": 30}}}
+        }
+      }
+    }
+  }
+}

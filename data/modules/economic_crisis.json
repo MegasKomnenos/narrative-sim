@@ -1,0 +1,143 @@
+{
+  "id": "economic_crisis",
+  "name": "Local Economic Downturn",
+  "priority": 7,
+  "activation_conditions": {
+    "world_state": {
+      "economy_health": {"<": 40},
+      "turn_number": {">=": 6}
+    }
+  },
+  "character_recruitment": {
+    "struggling_business": {"condition": {"role": "business_owner", "integrity": {">=": 6}}},
+    "opportunist": {"condition": {"role": "business_owner", "cunning": {">=": 7}}},
+    "community_leader": {"condition": {"charisma": {">=": 8}, "integrity": {">=": 7}}},
+    "desperate_workers": {"condition": {"location": "industrial", "count": 3}}
+  },
+  "dependencies": {
+    "wait_for_completion": [],
+    "explicit_triggers": []
+  },
+  "narrative_graph": {
+    "start_node": "business_closures",
+    "nodes": {
+      "business_closures": {
+        "description": "Several local businesses announce closures due to economic pressures",
+        "world_changes": {"economy_health": -10, "social_cohesion": -5},
+        "transitions": {
+          "community_response": {"condition": {"social_cohesion": {">=": 50}}},
+          "every_man_for_himself": {"condition": {"social_cohesion": {"<": 40}}}
+        }
+      },
+      "community_response": {
+        "description": "Citizens organize to support struggling local businesses",
+        "world_changes": {"social_cohesion": 10, "economy_health": 5},
+        "transitions": {
+          "cooperative_formed": {"condition": {"social_cohesion": {">=": 70}}},
+          "buy_local_campaign": {"condition": {"economy_health": {">=": 25}}}
+        }
+      },
+      "every_man_for_himself": {
+        "description": "Businesses compete ruthlessly as economic conditions worsen",
+        "world_changes": {"economy_health": -15, "social_cohesion": -10},
+        "transitions": {
+          "predatory_practices": {"condition": {"economy_health": {"<": 15}}},
+          "market_consolidation": {"condition": {"social_cohesion": {"<": 30}}}
+        }
+      },
+      "cooperative_formed": {
+        "description": "Local businesses form a cooperative to share resources and customers",
+        "world_changes": {"economy_health": 20, "social_cohesion": 15},
+        "transitions": {
+          "economic_recovery": {"condition": {"economy_health": {">=": 50}}}
+        }
+      },
+      "buy_local_campaign": {
+        "description": "Community launches campaign to support local businesses",
+        "world_changes": {"economy_health": 15, "social_cohesion": 10},
+        "transitions": {
+          "tourism_boost": {"condition": {"economy_health": {">=": 40}}},
+          "gradual_recovery": {"condition": {"social_cohesion": {">=": 60}}}
+        }
+      },
+      "predatory_practices": {
+        "description": "Desperate businesses resort to unethical practices to survive",
+        "world_changes": {"economy_health": -5, "social_cohesion": -15, "political_stability": -10},
+        "transitions": {
+          "regulatory_crackdown": {"condition": {"political_stability": {">=": 30}}},
+          "business_war": {"condition": {"social_cohesion": {"<": 20}}}
+        }
+      },
+      "market_consolidation": {
+        "description": "Larger businesses buy out failing competitors at low prices",
+        "world_changes": {"economy_health": 10, "social_cohesion": -20},
+        "transitions": {
+          "monopoly_concerns": {"condition": {"social_cohesion": {"<": 30}}},
+          "stabilization": {"condition": {"economy_health": {">=": 30}}}
+        }
+      },
+      "economic_recovery": {
+        "description": "The cooperative model proves successful and economy rebounds",
+        "world_changes": {"economy_health": 25, "social_cohesion": 20, "political_stability": 10},
+        "transitions": {}
+      },
+      "tourism_boost": {
+        "description": "Buy local campaign attracts visitors from neighboring towns",
+        "world_changes": {"economy_health": 20, "public_interest": 30},
+        "transitions": {
+          "economic_recovery": {"condition": {"economy_health": {">=": 60}}}
+        }
+      },
+      "gradual_recovery": {
+        "description": "Community solidarity leads to slow but steady economic improvement",
+        "world_changes": {"economy_health": 15, "social_cohesion": 10},
+        "transitions": {
+          "economic_recovery": {"condition": {"economy_health": {">=": 50}}}
+        }
+      },
+      "regulatory_crackdown": {
+        "description": "Local government cracks down on unethical business practices",
+        "world_changes": {"political_stability": 10, "social_cohesion": 5, "economy_health": -5},
+        "transitions": {
+          "stabilization": {"condition": {"political_stability": {">=": 50}}}
+        }
+      },
+      "business_war": {
+        "description": "Competing businesses engage in destructive rivalry",
+        "world_changes": {"economy_health": -20, "social_cohesion": -25, "political_stability": -15},
+        "transitions": {
+          "economic_collapse": {"condition": {"economy_health": {"<": 10}}}
+        }
+      },
+      "monopoly_concerns": {
+        "description": "Citizens worry about lack of business competition",
+        "world_changes": {"social_cohesion": -10, "political_stability": -5},
+        "transitions": {
+          "antitrust_movement": {"condition": {"social_cohesion": {">=": 40}}}
+        }
+      },
+      "stabilization": {
+        "description": "Market conditions stabilize with fewer but stronger businesses",
+        "world_changes": {"economy_health": 10, "political_stability": 5},
+        "transitions": {}
+      },
+      "economic_collapse": {
+        "description": "The local economy suffers severe damage from business conflicts",
+        "world_changes": {"economy_health": -30, "social_cohesion": -20, "political_stability": -20},
+        "transitions": {}
+      },
+      "antitrust_movement": {
+        "description": "Citizens organize to promote business competition",
+        "world_changes": {"social_cohesion": 15, "political_stability": 10},
+        "transitions": {
+          "new_business_incentives": {"condition": {"political_stability": {">=": 60}}}
+        }
+      },
+      "new_business_incentives": {
+        "description": "Town creates programs to encourage new business development",
+        "world_changes": {"economy_health": 20, "social_cohesion": 10},
+        "transitions": {}
+      }
+    }
+  }
+}

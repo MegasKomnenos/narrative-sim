@@ -1,0 +1,96 @@
+{
+  "id": "cultural_festival",
+  "name": "Annual Cultural Festival",
+  "priority": 4,
+  "activation_conditions": {
+    "world_state": {
+      "social_cohesion": {">=": 65},
+      "turn_number": {">=": 2}
+    }
+  },
+  "character_recruitment": {
+    "festival_organizer": {"condition": {"charisma": {">=": 8}, "role": "teacher"}},
+    "local_artist": {"condition": {"role": "artist", "ambition": {">=": 5}}},
+    "business_sponsor": {"condition": {"role": "business_owner", "economy_health": {">=": 40}}},
+    "volunteers": {"condition": {"location": "residential", "count": 3}}
+  },
+  "dependencies": {
+    "wait_for_completion": [],
+    "explicit_triggers": []
+  },
+  "narrative_graph": {
+    "start_node": "festival_planning",
+    "nodes": {
+      "festival_planning": {
+        "description": "Community begins organizing the annual cultural festival",
+        "world_changes": {"social_cohesion": 2, "public_interest": 10},
+        "transitions": {
+          "permit_controversy": {"condition": {"political_stability": {"<": 65}}},
+          "smooth_planning": {"condition": {"social_cohesion": {">=": 70}}}
+        }
+      },
+      "permit_controversy": {
+        "description": "City hall demands expensive permits and insurance for festival",
+        "world_changes": {"political_stability": -5, "social_cohesion": -3, "public_interest": 15},
+        "transitions": {
+          "community_backlash": {"condition": {"social_cohesion": {">=": 65}}},
+          "festival_cancelled": {"condition": {"economy_health": {"<": 45}}}
+        }
+      },
+      "smooth_planning": {
+        "description": "Festival planning proceeds without major obstacles",
+        "world_changes": {"social_cohesion": 3, "public_interest": 20},
+        "transitions": {
+          "vendor_dispute": {"condition": {"economy_health": {"<": 55}}},
+          "festival_success": {"condition": {"social_cohesion": {">=": 75}}}
+        }
+      },
+      "community_backlash": {
+        "description": "Residents organize protests against city hall's festival restrictions",
+        "world_changes": {"political_stability": -8, "social_cohesion": 5, "mayor_approval": -10},
+        "transitions": {
+          "political_crisis": {"condition": {"mayor_approval": {"<": 45}}},
+          "compromise_reached": {"condition": {"social_cohesion": {">=": 70}}}
+        }
+      },
+      "vendor_dispute": {
+        "description": "Local food vendors clash over prime festival locations",
+        "world_changes": {"social_cohesion": -5, "economy_health": -3, "public_interest": 25},
+        "transitions": {
+          "festival_chaos": {"condition": {"social_cohesion": {"<": 65}}},
+          "mediated_solution": {"condition": {"political_stability": {">=": 50}}}
+        }
+      },
+      "festival_cancelled": {
+        "description": "Festival cancelled due to bureaucratic obstacles and costs",
+        "world_changes": {"social_cohesion": -10, "mayor_approval": -15, "economy_health": -5},
+        "transitions": {}
+      },
+      "political_crisis": {
+        "description": "Festival controversy becomes symbol of broader city hall problems",
+        "world_changes": {"political_stability": -15, "mayor_approval": -20, "election_season": true},
+        "transitions": {}
+      },
+      "festival_success": {
+        "description": "Festival succeeds but reveals underlying community tensions",
+        "world_changes": {"social_cohesion": 8, "economy_health": 5, "public_interest": -10},
+        "transitions": {}
+      },
+      "compromise_reached": {
+        "description": "City and community find middle ground, but trust is damaged",
+        "world_changes": {"social_cohesion": 3, "political_stability": -3, "economy_health": 2},
+        "transitions": {}
+      },
+      "festival_chaos": {
+        "description": "Festival happens but vendor fights create public spectacle",
+        "world_changes": {"social_cohesion": -8, "economy_health": -2, "public_interest": 30},
+        "transitions": {}
+      },
+      "mediated_solution": {
+        "description": "Vendor dispute resolved, but Elena Vasquez notices the 'neutral' mediator is Judge Hartwell's nephew, and the 'winning' vendor got a city loan from Hartwell Bank last month",
+        "world_changes": {"social_cohesion": 2, "political_stability": -5, "public_interest": 20, "conspiracy_evidence": 25},
+        "transitions": {}
+      }
+    }
+  }
+}

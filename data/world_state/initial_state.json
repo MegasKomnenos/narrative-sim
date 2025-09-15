@@ -1,0 +1,14 @@
+{
+  "turn_number": 0,
+  "economy_health": 52,
+  "political_stability": 58,
+  "social_cohesion": 65,
+  "mayor_approval": 48,
+  "election_season": false,
+  "election_active": false,
+  "town_budget": 100000,
+  "public_interest": 35,
+  "conspiracy_evidence": 20,
+  "revelation_active": false,
+  "truth_revealed": false
+}

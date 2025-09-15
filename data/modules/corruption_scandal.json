@@ -1,0 +1,121 @@
+{
+  "id": "corruption_scandal",
+  "name": "City Hall Corruption Scandal",
+  "priority": 9,
+  "activation_conditions": {
+    "world_state": {
+      "political_stability": {"<": 40},
+      "mayor_approval": {"<": 35},
+      "turn_number": {">=": 7}
+    }
+  },
+  "character_recruitment": {
+    "whistleblower": {"condition": {"role": "clerk", "integrity": {">=": 8}}},
+    "corrupt_official": {"condition": {"role": "councilman", "cunning": {">=": 6}}},
+    "investigator": {"condition": {"role": "media", "ambition": {">=": 6}}},
+    "cover_up_artist": {"condition": {"role": "politician", "cunning": {">=": 7}}}
+  },
+  "dependencies": {
+    "wait_for_completion": [],
+    "explicit_triggers": []
+  },
+  "narrative_graph": {
+    "start_node": "suspicious_activity",
+    "nodes": {
+      "suspicious_activity": {
+        "description": "A city clerk notices irregularities in municipal contracts",
+        "world_changes": {"public_interest": 20},
+        "transitions": {
+          "whistleblower_emerges": {"condition": {"public_interest": {">=": 30}}},
+          "cover_up_attempt": {"condition": {"political_stability": {">=": 40}}}
+        }
+      },
+      "whistleblower_emerges": {
+        "description": "The clerk decides to go public with evidence of corruption",
+        "world_changes": {"political_stability": -15, "public_interest": 40},
+        "transitions": {
+          "media_investigation": {"condition": {"public_interest": {">=": 50}}},
+          "intimidation_campaign": {"condition": {"political_stability": {"<": 30}}}
+        }
+      },
+      "cover_up_attempt": {
+        "description": "Officials try to bury the evidence and silence concerns",
+        "world_changes": {"political_stability": 5, "mayor_approval": -10},
+        "transitions": {
+          "leak_to_press": {"condition": {"mayor_approval": {"<": 40}}},
+          "successful_coverup": {"condition": {"political_stability": {">=": 60}}}
+        }
+      },
+      "media_investigation": {
+        "description": "Local newspaper uncovers decades of coordinated corruption involving the same families behind every major town decision",
+        "world_changes": {"public_interest": 60, "political_stability": -20, "conspiracy_evidence": 35},
+        "transitions": {
+          "federal_investigation": {"condition": {"political_stability": {"<": 20}}},
+          "public_hearings": {"condition": {"public_interest": {">=": 70}}}
+        }
+      },
+      "intimidation_campaign": {
+        "description": "Corrupt officials pressure the whistleblower to stay quiet",
+        "world_changes": {"social_cohesion": -15, "political_stability": -5},
+        "transitions": {
+          "whistleblower_flees": {"condition": {"social_cohesion": {"<": 40}}},
+          "community_protection": {"condition": {"social_cohesion": {">=": 60}}}
+        }
+      },
+      "leak_to_press": {
+        "description": "Despite cover-up attempts, information reaches the media",
+        "world_changes": {"public_interest": 50, "mayor_approval": -20},
+        "transitions": {
+          "media_investigation": {"condition": {"public_interest": {">=": 60}}}
+        }
+      },
+      "successful_coverup": {
+        "description": "The corruption is successfully hidden from public view",
+        "world_changes": {"political_stability": 10, "social_cohesion": -10},
+        "transitions": {}
+      },
+      "federal_investigation": {
+        "description": "Federal authorities launch criminal investigation",
+        "world_changes": {"political_stability": -30, "economy_health": -15},
+        "transitions": {
+          "mass_resignations": {"condition": {"political_stability": {"<": 10}}}
+        }
+      },
+      "public_hearings": {
+        "description": "Town holds public hearings on the corruption allegations",
+        "world_changes": {"social_cohesion": 10, "political_stability": -10},
+        "transitions": {
+          "reform_movement": {"condition": {"social_cohesion": {">=": 70}}},
+          "political_chaos": {"condition": {"political_stability": {"<": 20}}}
+        }
+      },
+      "whistleblower_flees": {
+        "description": "The whistleblower leaves town under pressure",
+        "world_changes": {"social_cohesion": -20, "political_stability": 15},
+        "transitions": {}
+      },
+      "community_protection": {
+        "description": "Citizens rally to protect the whistleblower",
+        "world_changes": {"social_cohesion": 20, "public_interest": 70},
+        "transitions": {
+          "reform_movement": {"condition": {"social_cohesion": {">=": 80}}}
+        }
+      },
+      "mass_resignations": {
+        "description": "Multiple officials resign in disgrace",
+        "world_changes": {"political_stability": -40, "social_cohesion": 15},
+        "transitions": {}
+      },
+      "reform_movement": {
+        "description": "Citizens organize for government transparency and reform",
+        "world_changes": {"social_cohesion": 25, "political_stability": 20},
+        "transitions": {}
+      },
+      "political_chaos": {
+        "description": "The scandal throws local government into complete disarray",
+        "world_changes": {"political_stability": -25, "economy_health": -20},
+        "transitions": {}
+      }
+    }
+  }
+}

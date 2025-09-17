@@ -8,7 +8,7 @@
   "election_active": false,
   "town_budget": 100000,
   "public_interest": 35,
-  "conspiracy_evidence": 20,
+  "conspiracy_evidence": 40,
   "revelation_active": false,
   "truth_revealed": false
 }
